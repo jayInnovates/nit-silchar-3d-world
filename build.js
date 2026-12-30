@@ -114,7 +114,7 @@ function mess(W,G,b,R,H,y){ // oval dining hall in the middle of the plus-shaped
   const h=H.map(r=>r.reduce((a,p)=>[a[0]+p[0]/r.length,a[1]+p[1]/r.length],[0,0])),cx=h.reduce((a,p)=>a+p[0]/h.length,0),cz=h.reduce((a,p)=>a+p[1]/h.length,0);
   prism(W,G,cx,cz,y,14,24,4.6,{wall:hex('#c9b68c'),top:hex('#5e5b57'),win:1});prism(W,G,cx,cz,y+4.6,9,24,1.5,{wall:hex('#d6c69f'),top:hex('#6a6763')});prism(W,G,cx,cz,y+6.1,4.5,18,1.2,{wall:hex('#d6c69f'),top:hex('#76736e')})}
 export function prism(W,G,cx,cz,y,r,n,h,o){const P=(i,q=r)=>{const a=(i+(o.rot||0))/n*6.28318;return[cx+Math.cos(a)*q,cz+Math.sin(a)*q]};const R=[...Array(n)].map((_,i)=>P(i));
-  edges(R,F=>{if(o.win&&F.L>2){facade(W,G,F,y,Math.max(1,Math.round(h/3.8)),{wall:o.wall,trim:o.trim||o.wall,bay:o.bay||3.4,ww:o.ww||1.8,wh:1.6,fh:h/Math.max(1,Math.round(h/3.8)),shade:.4,min:1})}else W.quad(F.f(0,y,0),F.f(F.L,y,0),F.f(F.L,y+h,0),F.f(0,y+h,0),F.N,o.wall)});
+  edges(R,F=>{if(o.win&&F.L>2){facade(W,G,F,y,Math.max(1,Math.round(h/3.8)),{wall:o.wall,trim:o.trim||o.wall,bay:o.bay||3.4,ww:o.ww||1.8,wh:1.6,fh:h/Math.max(1,Math.round(h/3.8)),shade:.4,min:1,sill:o.sill,np:o.np})}else W.quad(F.f(0,y,0),F.f(F.L,y,0),F.f(F.L,y+h,0),F.f(0,y+h,0),F.N,o.wall)});
   cap(W,R,[],y+h,o.top,2);return R}
 function library(W,G,y,hy){
   const tan=hex('#a58d74'),wht=hex('#c9ccce'),pan=hex('#a9b0b4'),brk=hex('#b5673c'),blk=[.05,.05,.055],tl=()=>{const k=.8+rnd()*.5;return[.02*k,.085*k,.1*k]};
@@ -190,14 +190,24 @@ function admin(W,G,R,y){ // white four-floor wing, dark glass, grey entrance fra
   ADM.F=F;ADM.y=y}
 export const ADM={};
 function gallery(W,G,y){const c=[229,-228],cr=hex('#ddc9a3'),tr=hex('#ead9b9'),rd=hex('#93422f'),tp=hex('#74716b');
-  for(let i=0;i<4;i++){const a=Math.PI/4+i*Math.PI/2,x=c[0]+Math.cos(a)*18.5,z=c[1]+Math.sin(a)*18.5;prism(W,G,x,z,y,12.2,8,9.4,{wall:cr,trim:tr,top:tp,win:1,rot:.5,bay:4.6,ww:1.7});
+  for(let i=0;i<4;i++){const a=Math.PI/4+i*Math.PI/2,x=c[0]+Math.cos(a)*18.5,z=c[1]+Math.sin(a)*18.5;prism(W,G,x,z,y,12.2,8,9.4,{wall:cr,trim:tr,top:tp,win:1,rot:.5,bay:4.6,ww:1.7,sill:2.35});edges([...Array(8)].map((_,k)=>{const t=(k+.5)/8*6.28318;return[x+Math.cos(t)*12.2,z+Math.sin(t)*12.2]}),E=>W.box(E,0,E.L,y-1,y+.42,0,.06,[.07,.065,.065],2));
     const n=8;for(let j=0;j<n;j++){const A=(j+.5)/n*6.2832,B=(j+1.5)/n*6.2832,P=(t,r,Y)=>[x+Math.cos(t)*r,Y,z+Math.sin(t)*r];W.quad(P(A,13.4,y+8.1),P(B,13.4,y+8.1),P(B,11.9,y+10.3),P(A,11.9,y+10.3),null,rd,1);W.quad(P(A,13.4,y+8.1),P(B,13.4,y+8.1),P(B,12,y+8.1),P(A,12,y+8.1),[0,-1,0],tr);W.quad(P(A,11.9,y+10.3),P(B,11.9,y+10.3),P(B,11.9,y+9.3),P(A,11.9,y+9.3),[-Math.cos(A),0,-Math.sin(A)],tr);
       const w=[(j+1)/n*6.2832];const Q=frame(...[P(A,12.25,0),P(B,12.25,0)].flatMap(p=>[p[0],p[2]]));}}
-  for(let i=0;i<4;i++){const a=i*Math.PI/2,ux=Math.cos(a),uz=Math.sin(a),px=-uz,pz=ux,P=(d,s,Y)=>[c[0]+ux*d+px*s,Y,c[1]+uz*d+pz*s];const Rg=[[14,-7],[28,-7],[28,7],[14,7]].map(([d,s])=>{const p=P(d,s,0);return[p[0],p[2]]});edges(Rg,F=>facade(W,G,F,y,2,{wall:cr,trim:tr,bay:3.6,ww:1.4,fh:3.9,shade:.4}));
+  for(const i of[0,2,3]){const a=i*Math.PI/2,ux=Math.cos(a),uz=Math.sin(a),px=-uz,pz=ux,P=(d,s,Y)=>[c[0]+ux*d+px*s,Y,c[1]+uz*d+pz*s];const Rg=[[14,-7],[28,-7],[28,7],[14,7]].map(([d,s])=>{const p=P(d,s,0);return[p[0],p[2]]});edges(Rg,F=>facade(W,G,F,y,2,{wall:cr,trim:tr,bay:3.6,ww:1.4,fh:3.9,shade:.4}));
     W.quad(P(12,-8,y+7.7),P(29.2,-8,y+7.7),P(26,0,y+10.6),P(12,0,y+10.6),null,rd,1);W.quad(P(12,8,y+7.7),P(29.2,8,y+7.7),P(26,0,y+10.6),P(12,0,y+10.6),null,rd,1);W.tri(P(29.2,-8,y+7.7),P(29.2,8,y+7.7),P(26,0,y+10.6),null,rd,1);W.quad(P(12,-8,y+7.7),P(12,8,y+7.7),P(29.2,8,y+7.7),P(29.2,-8,y+7.7),[0,-1,0],tr)}
   prism(W,G,c[0],c[1],y,13,8,11.5,{wall:cr,top:hex('#3b5a5e'),rot:.5});
-  // south porch with a pyramid roof
-  const F=frame(c[0]+5,c[1]+31.8,c[0]-5,c[1]+31.8);for(const u of[.4,9.6])for(const d of[0,-6])W.box(F,u-.3,u+.3,y-1,y+4,d-.3,d+.3,tr);const f=F.f,ap=f(5,y+6.6,-3),k=[[-1,1],[11,1],[11,-7],[-1,-7]].map(([u,d])=>f(u,y+4,d));for(let i=0;i<4;i++)W.tri(k[i],k[(i+1)%4],ap,null,rd,1);W.quad(...k,[0,-1,0],tr)}
+  // south front: recessed centre between the two halls, a tiled porch on round white pillars, steps, glazed doors
+  const F=frame(c[0]+5.2,c[1]+21,c[0]-5.2,c[1]+21),f=F.f,L=F.L,m=L/2,wh=[.80,.79,.75],pk=hex('#d8a88a'),q=(a,b,Y,Z,d,k=cr)=>W.quad(f(a,Y,d),f(b,Y,d),f(b,Z,d),f(a,Z,d),F.N,k);
+  q(0,m-3.2,y-1,y+3.15,0);q(m+3.2,L,y-1,y+3.15,0);q(0,m-1.3,y+3.15,y+9.6,0);q(m+1.3,L,y+3.15,y+9.6,0);q(m-1.3,m+1.3,y+3.15,y+6,0);q(m-1.3,m+1.3,y+7.5,y+9.6,0);
+  G.quad(f(m-1.3,y+6,-.2),f(m+1.3,y+6,-.2),f(m+1.3,y+7.5,-.2),f(m-1.3,y+7.5,-.2),F.N,[.05,.08,.1]);for(const u of[-1.3,-.45,.4,1.22])W.box(F,m+u,m+u+.08,y+6,y+7.5,-.2,-.1,wh);W.box(F,m-1.3,m+1.3,y+6.9,y+6.98,-.2,-.1,wh);
+  for(const u of[m-2.7,m+2.1])W.box(F,u,u+.6,y+3.2,y+10.2,0,.35,pk,8);W.box(F,m-3.2,m+3.2,y+8.5,y+8.8,-.1,1.0,tr,8);W.box(F,m-3.6,m+3.6,y+9.6,y+11,-6,.2,cr,8);W.box(F,m-4,m+4,y+11,y+11.35,-6.4,1.1,tr,8);
+  // four glazed leaves in white frames, dark hall behind, light above
+  W.quad(f(m-3.2,y,-.35),f(m+3.2,y,-.35),f(m+3.2,y+3.15,-.35),f(m-3.2,y+3.15,-.35),F.N,[.035,.03,.028]);for(const[a,b]of[[m-3.2,m-2.9],[m+2.9,m+3.2]])W.box(F,a,b,y,y+3.15,-.35,.12,wh);W.box(F,m-3.2,m+3.2,y+2.95,y+3.2,-.35,.12,wh);W.box(F,m-2.9,m+2.9,y+2.28,y+2.38,-.12,.04,wh);
+  for(let i=0;i<8;i++){const a=m-2.9+i*.725,b=a+.725;G.quad(f(a,y+.05,-.06),f(b,y+.05,-.06),f(b,y+2.95,-.06),f(a,y+2.95,-.06),F.N,[.05,.075,.085]);W.box(F,a,a+.07,y,y+2.95,-.1,.03,wh);W.box(F,b-.07,b,y,y+2.95,-.1,.03,wh);W.box(F,a,b,y,y+.42,-.08,.02,hex('#8c7a63'));W.box(F,a,b,y+1.2,y+1.27,-.1,.03,wh);if(i%2===0&&i<8)W.box(F,b-.16,b-.11,y+.95,y+1.3,.03,.09,[.55,.5,.4],6)}
+  // porch: floor and steps, six pillars, ceiling, pyramid of dark red tiles
+  const D=9.4;W.box(F,m-4.3,m+4.3,y-1.4,y+.02,-.4,D,[.46,.42,.37],2);for(let i=1;i<4;i++)W.box(F,m-4.3-.0,m+4.3,y-1.4,y+.02-i*.105,D,D+i*.36,J([.42,.41,.39],.05),2);
+  for(const d of[D-.5,D-3.6,.9])for(const u of[m-3.9,m+3.9]){const p=f(u,0,d);prism(W,G,p[0],p[2],y,.27,14,3.35,{wall:wh,top:wh});prism(W,G,p[0],p[2],y,.36,14,.22,{wall:[.6,.59,.56],top:wh})}
+  W.box(F,m-4.2,m+4.2,y+3.35,y+3.75,-.1,D-.1,wh,8);{const e=.75,Y=y+3.75,A=f(m-4.2-e,Y,D+e),B=f(m+4.2+e,Y,D+e),C=f(m+4.2+e,Y,D-8.2),E=f(m-4.2-e,Y,D-8.2),t=f(m,y+6.1,D-3.7);for(const[a,b]of[[A,B],[B,C],[C,E],[E,A]])W.tri(a,b,t,null,rd,1);W.quad(A,B,C,E,[0,-1,0],wh)}}
 // Both stands follow curves traced from satellite imagery: [front x,z, back x,z] every few metres. Rows climb from the front;
 // the gallery under the last rows is open towards the road.
 const STANDS=[[[-438,-174.5,-425.5,-180],[-433.5,-162,-422.8,-165],[-430,-149,-420.6,-151],[-428,-134,-418.3,-136],[-427,-111.5,-417.2,-111.5]],[[-428,-102,-418,-102],[-429,-88,-419.8,-88],[-431.8,-73,-422.8,-71],[-436.5,-57,-427.3,-54],[-443.5,-41,-435.2,-36.5]],

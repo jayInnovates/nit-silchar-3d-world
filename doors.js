@@ -8,7 +8,7 @@ const pts=a=>{const o=[];for(let i=0;i<a.length;i+=2)o.push([a[i],a[i+1]]);retur
 const DONE=new Set(['library','admin','gallery','bh1','bh2','bh3','bh4','h8mid','own','link','sports','kv','cdac','acad_cse','acad_eie','oldclass','workshop']);
 const DONE_N=new Set(['Department of Mechanical Engineering','Departments of Civil Engineering and Mathematics',"Students' Activity Centre (SAC)"]);
 const GRN=hex('#6d8a63');
-const HALLS=[[-185,-267.5,'SRINIVASA RAMANUJAN HALL'],[-184,-304.5,'JAGADISH CHANDRA BOSE HALL'],[-179.5,-343.5,'C. V. RAMAN HALL'],[-196,-388,'VIKRAM SARABHAI HALL']];
+const HALLS=[[-185,-267.5,'SRINIVASA RAMANUJAN HALL'],[-142,-276.8,'JAGADISH CHANDRA BOSE HALL'],[-179.5,-343.5,'C. V. RAMAN HALL'],[-196,-388,'VIKRAM SARABHAI HALL']];
 const NIT='NATIONAL INSTITUTE OF TECHNOLOGY SILCHAR';
 const BOARD={'Estate Branch':['ESTATE BRANCH'],'Guest House':['GUEST HOUSE',NIT],'Girls Hostel 4 (formerly Boys Hostel 5)':['GIRLS HOSTEL - 4',NIT],'Science Building (Physics and Chemistry)':['PHYSICS  ·  CHEMISTRY',NIT],'Old Library':['OLD LIBRARY'],
   'Health Centre':['HEALTH CENTRE','स्वास्थ्य केन्द्र'],'New Girls Hostel':['GIRLS HOSTEL',NIT],'Boys Hostel 6 (Rollicksome)':['BOYS HOSTEL - 6',NIT],'Boys Hostel 7':['BOYS HOSTEL - 7',NIT],'Lecture block':['LECTURE BLOCK'],'Technology Innovation Hub and Food Court':['TECHNOLOGY INNOVATION HUB'],
@@ -33,7 +33,7 @@ export function planDoors(S,hy){
         if(halls.length)sc=Math.hypot(c[0]-halls[0][0],c[2]-halls[0][1])*20+(D>2?0:30);if(!m||sc<m.sc)m={sc,F,u,w,D,r,q};break}}});
     if(m)big.push({b,bi,o,...m,hall:halls[0]?.[2]});else(S.nodoor??=[]).push([b.n||s,b.p[0],b.p[1]])});
   // one name board for each place, over its best-placed door
-  const best={};for(const e of big){const n=e.b.n;if(BOARD[n]&&(!best[n]||e.sc<best[n].sc))best[n]=e}for(const n in best)best[n].board=BOARD[n];for(const e of big)if(e.hall)e.board=[e.hall,'BOYS HOSTEL - 9'];
+  const best={};for(const e of big){const n=e.b.n;if(BOARD[n]&&(!best[n]||e.sc<best[n].sc))best[n]=e}for(const n in best)best[n].board=BOARD[n];for(const e of big)if(e.hall)e.board=[e.hall,/BOSE/.test(e.hall)?'BOYS HOSTEL - 9A':'BOYS HOSTEL - 9'];
   for(const e of big){const{F,u,w,D,r,q}=e;for(let a=-w/2-1;a<=w/2+1;a+=2)for(let d=0;d<=D+3;d+=2){const p=F.f(u+a,0,d);clear.push([p[0]-1.4,p[2]-1.4,p[0]+1.4,p[2]+1.4,0])}
     if(!r||r.d>42||r.d<1.2)continue;const L=Math.hypot(r.X-q[0],r.Z-q[2])-r.w+.25,ux=(r.X-q[0]),uz=(r.Z-q[2]),l=Math.hypot(ux,uz)||1;let ok=true;for(let t=0;t<L;t+=1){const x=q[0]+ux/l*t,z=q[2]+uz/l*t;if(inside(x,z)||hy(x,z)<.35){ok=false;break}}if(!ok)continue;
     e.path=[q[0],q[2],q[0]+ux/l*L,q[2]+uz/l*L];S.paths.push(e.path);for(let t=0;t<L;t+=1.4){const x=q[0]+ux/l*t,z=q[2]+uz/l*t;clear.push([x-1.7,z-1.7,x+1.7,z+1.7,0])}}

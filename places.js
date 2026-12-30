@@ -3,6 +3,7 @@
 import{hex,rnd,frame,cap,edges,facade,prism}from'./build.js';
 import{hip4}from'./vlog.js';
 import{bike}from'./older.js';
+import{portal}from'./doors.js';
 const J=(c,j=.05)=>{const k=1+(rnd()-.5)*2*j;return c.map(x=>x*k)},M=v=>v.map(x=>-x);
 const sides=(x0,z0,x1,z1)=>({n:frame(x0,z0,x1,z0),e:frame(x1,z0,x1,z1),s:frame(x1,z1,x0,z1),w:frame(x0,z1,x0,z0)});
 const BLUE={bg:'#1d3f9a',fg:'#f3f5fa',k:.74},DARK=[.05,.05,.052];
@@ -31,22 +32,48 @@ export function places(W,G,S,hy){
     for(let i=0;i<8;i++){const a=i/8*6.283,X=mx+Math.cos(a)*.8,Z=mz+Math.sin(a)*.8,K=frame(X-Math.sin(a)*.28,Z+Math.cos(a)*.28,X+Math.sin(a)*.28,Z-Math.cos(a)*.28);W.box(K,0,.56,my+19.6,my+20.05,-.12,.12,[.35,.36,.37],5)}(S.posts??=[]).push([mx,mz,1.35]);
     post(31.4,-180.6,Math.PI/2,1.5,.5,'T-POINT',{bg:'#1d6b46',fg:'#f4f6f2',k:.8},1.6)}
 
-  // ---------- Fair Price Shop (FPS): shops behind an arcade, offices above, long red hipped roof ----------
-  const peach=hex('#d9b08e'),cream=hex('#dcc8a6'),tr=hex('#e2d2b6'),roofR=hex('#a5433a');
-  {const r=[289,-171,340.5,-158.2],y=gy(312,-165)+.35,fh=3.7,Q=sides(...r),I=[r[0]+5.2,r[1]+3.1,r[2]-1,r[3]-3.1],K=sides(...I);
+  // ---------- Old Gallery: long hall behind an arcade, rooms above, long red hipped roof ----------
+  const peach=hex('#d9b08e'),cream=hex('#dcc8a6'),tr=hex('#e2d2b6'),roofR=hex('#a5433a'),SO=S.solid??=[];
+  const T=['STATIONERY','GROCERY','JUICE AND SNACKS','XEROX  ·  PRINT','MOBILE RECHARGE','CLOTHES','FAST FOOD','BOOKS','FRUITS','SALOON'],BC=['#b3201c','#23408f','#c8931d','#1d6b46','#7a2468'];let tq=0;
+  {const r=[289,-171,340.5,-158.2],y=gy(312,-165)+.35,fh=3.7,Q=sides(...r),I=[r[0]+3.4,r[1]+3.1,r[2]-1,r[3]-1],K=sides(...I);SO.push([r[0]-.4,r[1]-.4,r[2]+.2,r[1]-.4,r[2]+.2,r[3]+.2,r[0]-.4,r[3]+.2]);
     cap(W,[[r[0]-.4,r[1]-.4],[r[2]+.2,r[1]-.4],[r[2]+.2,r[3]+.4],[r[0]-.4,r[3]+.4]],[],y+.02,hex('#7c756b'),2);for(const k in Q){W.box(Q[k],-.4,Q[k].L+.4,y-2.5,y+.02,-.5,.4,hex('#8c8377'),2);W.box(Q[k],0,Q[k].L,y+3.0,y+fh+.1,-.45,.02,J(peach,.02),8);const n=Math.round(Q[k].L/3.9);for(let i=0;i<=n;i++){const u=Math.min(Q[k].L-.25,Math.max(.25,i*Q[k].L/n));W.box(Q[k],u-.25,u+.25,y-1,y+3.05,-.48,.03,J(peach,.05),8)}}
     cap(W,[[r[0],r[1]],[r[2],r[1]],[r[2],r[3]],[r[0],r[3]]],[],y+3.4,hex('#9b8d78'),0,-1);
-    const T=['FAIR PRICE SHOP','STATIONERY','GROCERY','','JUICE AND SNACKS','','XEROX  ·  PRINT','','MOBILE RECHARGE','CLOTHES','','FAST FOOD'],BC=['#b3201c','#23408f','#c8931d','#1d6b46','#7a2468'];let q=0;
-    for(const k of['n','s','w']){const F=K[k],n=Math.max(1,Math.round(F.L/3.9)),b=F.L/n;for(let i=0;i<n;i++){const u=i*b,op=rnd()<.45;W.box(F,u,u+.35,y,y+3.4,-.2,.04,J(cream,.04),8);W.box(F,u+.35,u+b,y+2.45,y+3.4,-.2,.04,J(cream,.04),8);if(op){W.quad(F.f(u+.35,y,-1.6),F.f(u+b,y,-1.6),F.f(u+b,y+2.45,-1.6),F.f(u+.35,y+2.45,-1.6),F.N,[.16,.12,.08]);W.box(F,u+.5,u+b-1.1,y,y+.95,-.5,-.05,J(hex('#c9c4b8'),.1));for(let j=0;j<14;j++)for(const Y of[.98,1.45,1.9])W.box(F,u+.5+j*.2,u+.64+j*.2,y+Y,y+Y+.2+rnd()*.14,-1.55,-1.4,J([[.6,.1,.06],[.7,.5,.08],[.1,.25,.5],[.6,.55,.45],[.1,.35,.15]][rnd()*5|0],.2))}
-          else{const c=J(hex(rnd()<.6?'#8a5a34':'#7d8386'),.08);for(let j=0;j<20;j++)W.box(F,u+.4,u+b-.05,y+j*.122,y+.09+j*.122,-.1,-.05,c,4)}
-          const t=T[q++%T.length];if(t)put(F,u+b/2+.15,y+2.86,.07,b-.7,.62,t,{bg:BC[q%5],fg:'#fbf6e6',k:.62})}}
-    W.box(K.e,0,K.e.L,y,y+3.4,-.2,0,cream,8);
+    for(const k in K)facade(W,G,K[k],y,1,{wall:cream,trim:tr,bay:4.2,ww:1.7,wh:1.35,fh:3.4,sill:1,min:1});
+    for(const[k,u]of[['w',K.w.L/2],['n',K.n.L*.36]]){const F=K[k],E={...F,f:(a,Y,d)=>F.f(a,Y,d+.3)};W.box(F,u-2,u+2,y,y+3.3,0,.3,cream,8);portal(W,G,E,u,y,3.6,.3,{dw:2.4,wall:tr,trim:tr,leaf:hex('#5a3522'),stone:hex('#7c756b')},y)}
     for(const k in Q)facade(W,G,Q[k],y+fh,1,{wall:cream,trim:tr,bay:3.9,ww:1.9,wh:1.4,fh:3.5,shade:.5,slab:.25,min:1,np:1});hip4(W,r,y+fh+3.5,3.9,1.2,roofR,1);
-    const F=Q.w;put(F,F.L/2,y+3.4,.06,8,.72,'FAIR PRICE SHOP  (FPS)',{bg:'#e9e4c8',fg:'#7e1c20',k:.78});for(let i=0;i<9;i++)bike(W,F,2+i*1.05,y-.32,2.6)}
+    for(const[k,u]of[['w',Q.w.L/2],['n',Q.n.L*.36]]){const F=Q[k];put(F,u,y+3.4,.06,7,.72,'OLD GALLERY',{bg:'#e9e4c8',fg:'#24416f',k:.78});W.box(F,u-2.2,u+2.2,y-1,y-.12,.4,.8,hex('#8c8377'),2)}for(let i=0;i<4;i++)bike(W,Q.w,1.4+i*1.05,y-.32,2.6)}
 
-  // ---------- Old Gallery: two eight-sided halls joined together ----------
-  {const y=gy(310,-147)+.35;for(const x of[301.2,319.6]){prism(W,G,x,-148,y,10.2,8,7.8,{wall:cream,trim:tr,top:roofR,win:1,rot:.5,bay:3.9,ww:1.7});for(let i=0;i<8;i++){const a=(i+.5)/8*6.2832,b=(i+1.5)/8*6.2832,P=(t,r,Y)=>[x+Math.cos(t)*r,Y,-148+Math.sin(t)*r];W.tri(P(a,11.3,y+7.6),P(b,11.3,y+7.6),[x,y+10.9,-148],null,J(roofR,.05),1);W.quad(P(a,11.3,y+7.6),P(b,11.3,y+7.6),P(b,10,y+7.6),P(a,10,y+7.6),[0,-1,0],tr)}}
-    W.box(frame(306,-158.4,315,-158.4),0,9,y-1,y+7,-10,0,cream,8);const F=frame(315,-137.2,306,-137.2);W.box(F,0,F.L,y-1,y+7.4,-6,-.2,peach,8);W.box(F,3,6,y,y+3,-.25,-.15,DARK);W.box(F,1.6,7.4,y+3.2,y+3.6,-.3,2.2,tr,8);for(const u of[1.9,7.1])W.box(F,u-.2,u+.2,y-1,y+3.2,1.6,2,tr,8);put(F,4.5,y+4.6,-.14,6,.7,'OLD GALLERY',{bg:'#e6e2d4',fg:'#24416f',k:.8})}
+  // ---------- Fair Price Shop (FPS): two eight-sided halls standing on pillars, shops underneath, rooms above ----------
+  {const y=gy(310,-147)+.35,R=10.2,oct=(x,r)=>[...Array(8)].map((_,i)=>{const a=(i+.5)/8*6.28318;return[x+Math.cos(a)*r,-148+Math.sin(a)*r]}),pave=(x0,z0,x1,z1)=>{(S.paved??=[]).push([x0,z0,x1,z1]);for(let x=x0;x<x1-.1;x+=1.1)for(let z=z0;z<z1-.1;z+=1.1){const h=(a,b)=>[a,gy(a,b)+.06,b];W.quad(h(x,z+1.1),h(x+1.1,z+1.1),h(x+1.1,z),h(x,z),[0,1,0],J([.27,.255,.23],.12),2)}};
+    const shop=(F,u,b,open)=>{W.box(F,u,u+.35,y,y+3.4,-.2,.04,J(cream,.04),8);W.box(F,u+.35,u+b,y+2.45,y+3.4,-.2,.04,J(cream,.04),8);if(open){W.quad(F.f(u+.35,y,-1.3),F.f(u+b,y,-1.3),F.f(u+b,y+2.45,-1.3),F.f(u+.35,y+2.45,-1.3),F.N,[.20,.15,.10]);W.box(F,u+.5,u+b-1.1,y,y+.95,-.5,-.05,J(hex('#c9c4b8'),.1));for(let j=0;j<(b-1)/.2;j++)for(const Y of[.98,1.4,1.8])W.box(F,u+.5+j*.2,u+.64+j*.2,y+Y,y+Y+.18+rnd()*.14,-1.25,-1.1,J([[.6,.1,.06],[.7,.5,.08],[.1,.25,.5],[.6,.55,.45],[.1,.35,.15]][rnd()*5|0],.2))}
+      else{const c=J(hex(rnd()<.6?'#8a5a34':'#7d8386'),.08);for(let j=0;j<20;j++)W.box(F,u+.4,u+b-.05,y+j*.122,y+.09+j*.122,-.1,-.05,c,4)}
+      put(F,u+b/2+.15,y+2.86,.07,b-.7,.62,T[tq++%T.length],{bg:BC[tq%5],fg:'#fbf6e6',k:.62})};
+    pave(283,-157,289.6,-138.3);pave(289.6,-138.9,331,-134.5);
+    for(const x of[301.2,319.6]){const O=oct(x,R);SO.push(oct(x,R+.3).flat());prism(W,G,x,-148,y-1.4,R+.25,8,1.42,{wall:hex('#8c8377'),top:hex('#a08a76'),rot:.5});cap(W,O,[],y+3.45,hex('#9b8d78'),0,-1);
+      edges(O,F=>{W.box(F,0,F.L,y+3.0,y+3.7,-.45,.03,J(peach,.02),8);for(const u of[0,F.L/2])W.box(F,u-.27,u+.27,y-1,y+3.05,-.5,.04,J(peach,.05),8)});
+      edges(oct(x,6.6),F=>{const b=F.L/2;for(let i=0;i<2;i++)shop(F,i*b,b,rnd()<.62)});
+      prism(W,G,x,-148,y+3.7,R,8,4.1,{wall:cream,trim:tr,top:roofR,win:1,rot:.5,bay:3.9,ww:1.7,sill:1.1,np:1});for(let i=0;i<8;i++){const a=(i+.5)/8*6.2832,b=(i+1.5)/8*6.2832,P=(t,r,Y)=>[x+Math.cos(t)*r,Y,-148+Math.sin(t)*r];W.tri(P(a,11.3,y+7.6),P(b,11.3,y+7.6),[x,y+10.9,-148],null,J(roofR,.05),1);W.quad(P(a,11.3,y+7.6),P(b,11.3,y+7.6),P(b,10,y+7.6),P(a,10,y+7.6),[0,-1,0],tr)}}
+    // the joint between the halls: closed towards the Old Gallery, an open passage with the big board on the south side
+    W.box(frame(306.4,-158.4,314.4,-158.4),0,8,y-1,y+7,-8,0,cream,8);SO.push([306,-158.6,314.8,-158.6,314.8,-137,306,-137]);const F=frame(315,-137.2,305.8,-137.2);W.box(F,0,F.L,y-1.4,y+.02,-9,.3,hex('#a08a76'),2);W.box(F,0,F.L,y+3.0,y+7.5,-6,-.1,peach,8);W.box(F,-.3,F.L+.3,y+7.5,y+7.8,-6.2,.3,tr,8);for(const u of[.25,F.L-.25])W.box(F,u-.27,u+.27,y-1,y+3.05,-.6,-.06,J(peach,.05),8);
+    for(let i=0;i<2;i++)W.box(F,1,F.L-1,y-1.4,y-.1-i*.12,.3,.65+i*.35,J([.45,.42,.38],.05),2);const FP={bg:'#e9e4c8',fg:'#7e1c20',k:.78};put(F,F.L/2,y+4.6,-.05,8,1,'FAIR PRICE SHOP  (FPS)',FP);
+    edges(oct(301.2,R),E=>{if(E.N[0]<-.9)put(E,E.L/2,y+3.36,.07,6.9,.62,'FAIR PRICE SHOP  (FPS)',FP)});const K=frame(290.6,-141,290.6,-155);for(let i=0;i<10;i++)if(i<4||i>6)bike(W,K,.8+i*1.3,gy(289,-148)+.06,1.6)}
+
+  // ---------- New Gallery forecourt: brick paving and painted walls (our own patterns, not copies of the real murals) ----------
+  {const c=[229,-228],y=by('New Gallery')[0].y+.35,X0=214,X1=244,Z0=-203.4,Z1=-194.3;(S.paved??=[]).push([X0,Z0,X1,Z1]);for(let x=X0;x<X1-.1;x+=1)for(let z=Z0;z<Z1-.1;z+=1.01)W.quad([x,gy(x,z+1.01)+.05,z+1.01],[x+1,gy(x+1,z+1.01)+.05,z+1.01],[x+1,gy(x+1,z)+.05,z],[x,gy(x,z)+.05,z],[0,1,0],J([.30,.25,.21],.10),2);
+    let k=0;for(const s of[-1,1]){const x=c[0]+s*13.08,z=c[1]+13.08;edges([...Array(8)].map((_,i)=>{const a=(i+.5)/8*6.28318;return[x+Math.cos(a)*12.2,z+Math.sin(a)*12.2]}),F=>{if(F.N[2]<.6)return;if(F.N[0]*s<-.3)signs.push({art:k++,w:4.6,h:1.75,p:F.f(s<0?F.L-6.9:6.9,y+1.32,.03).map((v,i)=>v),ry:Math.atan2(F.N[0],F.N[2])});else signs.push({art:k++,w:F.L-.5,h:1.75,p:F.f(F.L/2,y+1.32,.03),ry:Math.atan2(F.N[0],F.N[2])})})}}
+
+  // ---------- Gymkhana Park: open lawn, worn footpath, small stage with a painted wall, seats round the edge ----------
+  {const con=hex('#b3ada0'),g=(x,z)=>gy(x,z),PW=S.parkPath;
+    for(let i=0;i<PW.length-1;i++){const F=frame(...PW[i],...PW[i+1]),n=Math.ceil(F.L/.8);for(let u=0;u<F.L;u+=.4)for(const d of[-.55,0,.55]){const p=F.f(u,0,d);(S.paved??=[]).push([p[0]-.45,p[2]-.45,p[0]+.45,p[2]+.45])}for(let j=0;j<n;j++){const a=F.L*j/n-.05,b=F.L*(j+1)/n+.05;for(let m=0;m<4;m++){const w=1.05+.18*Math.sin(j*.9+i),d0=-w+m*w/2,d1=d0+w/2,P=(u,d)=>{const p=F.f(u,0,d);return[p[0],g(p[0],p[2])+.045,p[2]]};W.quad(P(a,d1),P(b,d1),P(b,d0),P(a,d0),[0,1,0],J([.235,.15,.095],.12),2)}}}
+    // seat: concrete slab on two blocks, some with a back
+    const seat=(x,z,dx,dz,back)=>{const l=1.9,F0=frame(x-dz*l/2,z+dx*l/2,x+dz*l/2,z-dx*l/2),F=F0.N[0]*dx+F0.N[2]*dz>0?F0:frame(x+dz*l/2,z-dx*l/2,x-dz*l/2,z+dx*l/2),y=g(x,z);for(const u of[.25,l-.45])W.box(F,u,u+.2,y-.4,y+.42,-.2,.2,J(con,.08),2);W.box(F,0,l,y+.42,y+.5,-.25,.25,J(con,.06),2);if(back){for(const u of[.15,l-.27])W.box(F,u,u+.12,y+.4,y+1.0,-.3,-.2,J(con,.08),2);W.box(F,0,l,y+.62,y+.98,-.28,-.2,J(con,.06),2)}};
+    [-179.5,-171.5,-163.5,-142,-134].forEach((z,i)=>seat(269.6,z,-1,0,i%2===0));[-176,-168,-160,-152,-144].forEach((z,i)=>seat(251.6,z,1,0,i%2===0));[261,267.5].forEach(x=>seat(x,-131.6,0,-1,1));[263.5,268].forEach(x=>seat(x,-183.2,0,1,1));
+    // two groups of chairs round a low table
+    for(const[x,z]of[[257.5,-143.5],[264.6,-174]]){const y=g(x,z);prism(W,G,x,z,y-.3,.13,10,.95,{wall:con,top:con});prism(W,G,x,z,y+.65,.55,18,.07,{wall:con,top:J(con)});for(let i=0;i<4;i++){const a=.6+i*Math.PI/2,X=x+Math.cos(a)*1.25,Z=z+Math.sin(a)*1.25,ux=-Math.sin(a)*.25,uz=Math.cos(a)*.25,E=frame(X-ux,Z-uz,X+ux,Z+uz),s=E.N[0]*Math.cos(a)+E.N[2]*Math.sin(a)>0?1:-1,rd=hex(i%2?'#a8322a':'#2f5f9a'),B=(u0,u1,Y0,Y1,d0,d1,c)=>W.box(E,u0,u1,Y0,Y1,Math.min(d0*s,d1*s),Math.max(d0*s,d1*s),c,4),Y=g(X,Z);for(const u of[.02,.44])for(const d of[-.2,.18])B(u,u+.04,Y-.2,Y+.44,d,d+.04,rd.map(v=>v*.8));B(0,.5,Y+.44,Y+.48,-.22,.24,rd);B(0,.5,Y+.48,Y+.92,.2,.25,rd)}}
+    // stage in the south-west corner, white tapered pillar by the road, blue bin
+    const y=g(251,-134),E=frame(246.6,-130.6,255.5,-130.6);W.box(E,0,E.L,y-1,y+.5,0,5,J(con,.04),2);W.box(E,0,E.L,y-1,y+3.0,-.2,0,hex('#cdbfa4'),8);W.box(E,-.1,E.L+.1,y+3.0,y+3.12,-.28,.1,con,2);signs.push({art:4,w:E.L-.3,h:2.3,p:E.f(E.L/2,y+1.72,.02),ry:Math.atan2(E.N[0],E.N[2])});
+    {const X=271.6,Z=-148.4,Y=g(X,Z),wh=[.78,.77,.74],a=(s,t,k,h)=>[X+s*k,Y+h,Z+t*k];for(const[s,t]of[[1,0],[-1,0],[0,1],[0,-1]]){const n=[s,0,t],l=(u,k,h)=>s?a(s,u,k,h):a(u,t,k,h),d=s?-s:t;W.quad(l(-d,.62,-.3),l(d,.62,-.3),l(d,.42,1.5),l(-d,.42,1.5),n,wh,8)}W.quad(a(-1,1,.42,1.5),a(1,1,.42,1.5),a(1,-1,.42,1.5),a(-1,-1,.42,1.5),[0,1,0],wh,8)}
+    prism(W,G,257.2,-134.5,g(257.2,-134.5)-.1,.29,14,.95,{wall:hex('#1f4f9c'),top:hex('#173b75')})}
 
   // ---------- Old Administrative Building: a two-storey ring round a planted court ----------
   {const c=[514,-252],n=28,R=20,r=11.6,y=gy(...c)+.35,wall=hex('#cbb9a6'),P=(i,q)=>{const a=i/n*6.28318;return[c[0]+Math.cos(a)*q,c[1]+Math.sin(a)*q]},o={wall,trim:hex('#ddd2c4'),bay:4.4,ww:2.6,wh:1.5,fh:3.5,shade:.6,slab:.3,min:1};

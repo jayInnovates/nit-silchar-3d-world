@@ -32,7 +32,7 @@ export function tour(W,G,S,hy,P){const signs=[],gy=(x,z)=>Math.max(hy(x,z),.35),
     bench(F,u0+.3,u0+w*.46,y,dep+1.15,hex('#7a5430'));bench(F,u0+w*.56,u1-.2,y,dep+1.15,hex('#7a5430'));for(const u of[u0+.6,u0+1.1,u1-.8])round(F,u,dep+1.12,y+.47,.035,.08,[.6,.35,.16],8);
     const c=F.f((u0+u1)/2,0,dep+2);TAPRI.push([c[0],c[2]])};
   // ---- the row between New Gallery and T-Point, south side of the road
-  {const y=Math.max(gy(166,-179),gy(176,-179))+.06,F=frame(164.6,-175.9,190,-175.9);tapri(F,8.6,4.2,2.3,y,['TAPRI','CHAI  ·  SAMOSA  ·  MAGGI']);
+  {const y=Math.max(gy(166,-179),gy(176,-179))+.06,F=frame(164.6,-175.9,190,-175.9);tapri(F,8.6,4.2,2.3,y,['JAMES CORNER','CHAI  ·  SAMOSA  ·  MAGGI']);
     // coffee shop with orange boards on two sides, a red fridge and a painted back wall
     const f=F.f,or=hex('#c07a2a'),u1=7.3;W.box(F,0,u1,y-1,y+2.7,0,.1,J(hex('#cfd8cf')),8);W.box(F,.4,2.3,y+.4,y+2.5,.1,.12,hex('#7fae5a'),8);W.box(F,0,u1,y-1,y+.04,0,4.6,[.45,.42,.38],2);
     W.box(F,2.6,u1-.2,y,y+1.0,2.5,3.0,hex('#7e2a26'),4);W.box(F,2.5,u1-.1,y+1,y+1.06,2.42,3.1,hex('#b4ab98'));W.box(F,0,.08,y,y+2.7,0,3,J(hex('#8a8f8a')),4);W.box(F,u1-.08,u1,y,y+2.7,0,3,J(hex('#8a8f8a')),4);
