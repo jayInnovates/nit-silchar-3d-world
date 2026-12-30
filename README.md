@@ -22,7 +22,7 @@ On a phone, use the on-screen buttons.
 
 ## What is real and what is estimated
 
-This is an unofficial student project, not made or approved by the institute. Building outlines, roads and terrain come from open map data. Many heights, colours and door positions are estimates, so please report mistakes in [Issues](https://github.com/jayInnovates/nit-silchar-3d-world/issues).
+This is an unofficial student project, not made or approved by the institute. Building outlines, roads and terrain come from open map data. Many heights, colours and door positions are estimates, so please report mistakes in the [feedback form](https://docs.google.com/forms/d/e/1FAIpQLSct6AzbLQLwF5e6U83bwNhvpXRNeF7t-UgV3HptZWql9GZ2Xg/viewform).
 
 The people in the game are cartoon figures placed for fun. No real person has endorsed this project.
 
