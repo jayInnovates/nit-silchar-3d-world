@@ -17,13 +17,16 @@ export function planGrounds(S){
   const G={rz,gz,yz,hx};
   G.gate=[307.5,gz(307.5)];                                    // Old Gallery gate, in line with its north door
   G.cse=cee(273.6,-110.75,1,0,3.1,4.2,4.4);G.h8=cee(hx(-300.6),-300.6,1,0,2.6,3.6,3.6);
+  G.h4=cee(22.7,-251.95,1,0,3.1,4.2,4.4);                       // lane between Hostel 8 and Hostel 4
+  G.h9=cee(-211.8,-184.7,-.565,.825,2.9,3,3);                   // turn to Hostel 9
+  G.ar=cee(-57,-147.5,0,-1,1.95,.01,.01);                       // Aryabhatta: straight gate on the edge of the footpath
   const g8=G.h8,h8=z=>[hx(z),z],pv=(a,b)=>line(a,b,h8);
   // walls: k = kind, p = line, g = openings [x,z,half width]
   G.walls=[
     {k:'low',p:[[288.4,-157.6],[283.5,-157.6],[283.5,gz(283.5)],...line(286,464,x=>[x,gz(x)]),[465.9,gz(465.9)],[466.6,-182],[467.4,-170.5]],g:[[...G.gate,2.4]]},
     {k:'yard',p:[[274.9,-205],[273.6,yz(273.6)],...line(276,380,x=>[x,yz(x)]),[380,-213.9],[375.2,-213.7]],g:[[314.5,yz(314.5),2.9]]},
     {k:'cee',p:G.cse.arms[0]},{k:'cee',p:G.cse.arms[1]},{k:'cee',p:line(-110.75-G.cse.half-6,-110.75-G.cse.half,z=>[273.6,z])},{k:'cee',p:line(-110.75+G.cse.half,-110.75+G.cse.half+6,z=>[273.6,z])},
-    {k:'host',p:[...pv(-323.6,-300.6-g8.half)]},{k:'host',p:pv(-300.6+g8.half,-255.6)},{k:'host',p:g8.arms[0]},{k:'host',p:g8.arms[1]}];
+    {k:'host',p:[...pv(-323.6,-300.6-g8.half)]},{k:'host',p:[...line(-300.6+g8.half,-262,h8),[22.7,-251.95-G.h4.half]]},{k:'host',p:[[22.7,-251.95+G.h4.half],[hx(-241.5),-239.5]]},...[0,1].map(i=>({k:'host',p:G.h4.arms[i]})),...[0,1].map(i=>({k:'hall',p:G.h9.arms[i]})),{k:'hall',p:[G.h9.P(-G.h9.half,0),G.h9.P(-G.h9.half-5,0)]},{k:'host',p:g8.arms[0]},{k:'host',p:g8.arms[1]}];
   // any existing path from a door to the road keeps its way through
   for(const w of G.walls){w.g??=[];for(const[x0,z0,x1,z1]of S.paths||[])for(let i=0;i<w.p.length-1;i++){const[a,b]=[w.p[i],w.p[i+1]],dx=x1-x0,dz=z1-z0,ex=b[0]-a[0],ez=b[1]-a[1],q=dx*ez-dz*ex;if(Math.abs(q)<1e-6)continue;const t=((a[0]-x0)*ez-(a[1]-z0)*ex)/q,u=((a[0]-x0)*dz-(a[1]-z0)*dx)/q;if(t>=0&&t<=1.04&&u>=0&&u<=1){w.g.push([x0+dx*t,z0+dz*t,1.9]);(G.cuts??=[]).push([w.k,x0+dx*t,z0+dz*t])}}}
   // cafe: from the middle of the wall that looks at the road, straight out to the road
@@ -33,10 +36,10 @@ export function planGrounds(S){
   // flower garden limits: how far south the beds may go
   G.back=x=>x<343?-174.6:x<389?-165.4:x<417?-161:-169.2;
   // ---- places where no tree, shrub or lamp may stand
-  const Z=G.clear=[[282,-193,344,-172,0],[342,-196,470,-164.5,0],[386,-166,418,-160,0],[271.5,-216,381.5,-194.5,0],[262,-121.5,276,-100.5,0],[11,-311,27,-290.5,0]];
+  const Z=G.clear=[[282,-193,344,-172,0],[342,-196,470,-164.5,0],[386,-166,418,-160,0],[271.5,-216,381.5,-194.5,0],[262,-121.5,276,-100.5,0],[11,-311,27,-290.5,0],[13,-262,26,-241,0],[-223.5,-194,-201,-173.5,0],[-224,-190,-182,-143,0],[-93,-150,35,-145.5,0],[-70,-147,-49,-117,0]];
   for(const w of G.walls)for(let i=0;i<w.p.length-1;i++){const F=frame(...w.p[i],...w.p[i+1]);for(let u=0;u<=F.L;u+=1.5){const p=F.f(u,0,0);Z.push([p[0]-1.2,p[2]-1.2,p[0]+1.2,p[2]+1.2,0])}}
   for(let d=0;d<t;d+=2){const p=F.f(F.L/2,0,d),r=d<9?8:5.4;Z.push([p[0]-r,p[2]-r,p[0]+r,p[2]+r,0])}
-  G.noLamp=(x,z)=>Math.hypot(x-G.gate[0],z-G.gate[1])<3.6||Math.hypot(x-g8.x,z-g8.z)<g8.half||Math.hypot(x-273.6,z+110.75)<G.cse.half;
+  G.noLamp=(x,z)=>Math.hypot(x-G.gate[0],z-G.gate[1])<3.6||Math.hypot(x-g8.x,z-g8.z)<g8.half||[G.cse,G.h4,G.h9,G.ar].some(c=>Math.hypot(x-c.x,z-c.z)<c.half+.6)||Math.abs(x+57)<3.4&&Math.abs(z+151)<4||x>-205&&x<-196&&z>-162&&z<-157;
   // beds as [x0,x1,v0,v1,mix]: v is the distance from the garden wall
   G.beds=[];const cut=[[285.2,304.6],[310.4,326],[327.8,342.6],[344.4,360],[361.8,377.4],[379.2,395],[396.8,412.6],[414.4,430],[431.8,447],[448.8,464.2]];cut.forEach(([a,b],i)=>{for(let j=0,v=1.1;;j++,v+=2.95){const e=v+2.05;if(Math.max(gz(a),gz(b))+e>Math.min(G.back(a),G.back(b),G.back((a+b)/2)))break;G.beds.push([a,b,v,e,j%5===4?3:(i+j)%5===2?2:j%2])}});
   return G}
@@ -44,7 +47,7 @@ export function planGrounds(S){
 export function drawGrounds(W,G_,S,hy,Q){const P=S.grounds,signs=[],gy=(x,z)=>Math.max(hy(x,z),.35),put=(F,u,y,d,w,h,text,o)=>signs.push({text,w,h,p:F.f(u,y,d),ry:Math.atan2(F.N[0],F.N[2]),o});
   // a length of wall whose top and foot follow the ground
   const run=(F,u0,u1,h0,h1,d0,d1,c,k)=>{const f=F.f,g=u=>{const p=f(u,0,0);return gy(p[0],p[2])},A=g(u0),B=g(u1),a=(u,h,d)=>f(u,(u===u0?A:B)+h,d),N=F.N;W.quad(a(u0,h0,d1),a(u1,h0,d1),a(u1,h1,d1),a(u0,h1,d1),N,c,k);W.quad(a(u0,h0,d0),a(u1,h0,d0),a(u1,h1,d0),a(u0,h1,d0),M(N),c,k);W.quad(a(u0,h1,d0),a(u1,h1,d0),a(u1,h1,d1),a(u0,h1,d1),[0,1,0],c,k);if(h0>0)W.quad(a(u0,h0,d0),a(u1,h0,d0),a(u1,h0,d1),a(u0,h0,d1),[0,-1,0],c,k);for(const[u,s]of[[u0,-1],[u1,1]])W.quad(a(u,h0,d0),a(u,h0,d1),a(u,h1,d1),a(u,h1,d0),F.U.map(v=>v*s),c,k)};
-  const K={low:{h:.62,t:.12,c:CREAM,cope:COPE,pil:3.6,ph:.86},yard:{h:1.05,t:.12,c:BUFF,cope:hex('#8c7a5e'),pil:3.4,ph:1.95,rail:1.85},cee:{h:1.75,t:.13,c:hex('#e2dccb'),cope:hex('#a86a4a'),pil:99,ph:1.95},host:{h:1.7,t:.13,c:PINK,cope:COPE,pil:3.8,ph:1.95}};
+  const K={low:{h:.62,t:.12,c:CREAM,cope:COPE,pil:3.6,ph:.86},yard:{h:1.05,t:.12,c:BUFF,cope:hex('#8c7a5e'),pil:3.4,ph:1.95,rail:1.85},cee:{h:1.75,t:.13,c:hex('#e2dccb'),cope:hex('#a86a4a'),pil:99,ph:1.95},host:{h:1.7,t:.13,c:PINK,cope:COPE,pil:3.8,ph:1.95},hall:{h:1.7,t:.13,c:hex('#e6e1d6'),cope:hex('#a8432f'),pil:3.8,ph:1.95}};
   const pillar=(x,z,h,r,c,cp,F)=>{const y=gy(x,z),E=frame(x-F.U[0]*r,z-F.U[2]*r,x+F.U[0]*r,z+F.U[2]*r);W.box(E,0,2*r,y-1,y+h,-r,r,J(c,.04),8);W.box(E,-.05,2*r+.05,y+h,y+h+.08,-r-.05,r+.05,cp,2)};
   for(const w of P.walls){const k=K[w.k];let acc=0;const open=(x,z)=>w.g.some(q=>Math.hypot(q[0]-x,q[1]-z)<q[2]);
     for(let i=0;i<w.p.length-1;i++){const F=frame(...w.p[i],...w.p[i+1]),n=Math.max(1,Math.round(F.L/.6));let s=null;const flush=e=>{if(s===null)return;const m=Math.max(1,Math.round((e-s)/2.4));for(let q=0;q<m;q++){const a=s+(e-s)*q/m,b=s+(e-s)*(q+1)/m;run(F,a,b,-1,k.h,-k.t,k.t,J(k.c,.03),8);run(F,a,b,k.h,k.h+.08,-k.t-.05,k.t+.05,k.cope,2);if(k.rail){for(const H of[k.h+.18,k.rail-.06])run(F,a,b,H,H+.045,-.02,.02,IRON,5);for(let u=a+.1;u<b;u+=.17)run(F,u,u+.022,k.h+.08,k.rail,-.011,.011,IRON,5)}}s=null};
@@ -64,6 +67,15 @@ export function drawGrounds(W,G_,S,hy,Q){const P=S.grounds,signs=[],gy=(x,z)=>Ma
     const E=frame(C.P(-C.half,0)[0],C.P(-C.half,0)[1],C.P(C.half,0)[0],C.P(C.half,0)[1]),in_=(x,z)=>{const t=(x-C.x)*T[0]+(z-C.z)*T[1],d=(x-C.x)*C.ox+(z-C.z)*C.oz;if(d>0)return Math.abs(t)<C.half-.2&&!Q.near(x,z,1)?.d<0?false:Math.abs(t)<C.half-.2&&(Q.near(x,z,1)?.d??9)>.02;const q=Math.max(0,Math.abs(t)-C.e)/C.R,r=-d/C.D;return q*q+r*r<.97&&(Q.near(x,z,1)?.d??9)>.02};const s=E.N[0]*C.ox+E.N[2]*C.oz>0?1:-1;pave(E,0,E.L,s>0?-C.D-.2:-2.2,s>0?2.2:C.D+.2,o.pave||PAVE,.9,in_)};
   gateC(P.cse,K.cee,4.9,'DEPARTMENT OF CSE AND ECE',{w:5.6,s:{bg:'#24324a',fg:'#eef0f2',k:.72}});
   gateC(P.h8,K.host,4.7,['HOSTEL - 8','M. VISVESVARAYA'],{w:4.6,fold:1,s:{bg:'#e6e2d4',fg:'#24416f',k:.8}});
+  gateC(P.h4,K.host,4.9,['HOSTEL - 4','LACHIT BORPHUKAN'],{w:5.4,s:{bg:'#e6e2d4',fg:'#24416f',k:.8}});
+  gateC(P.h9,K.hall,4.8,['HOSTEL - 9','NATIONAL INSTITUTE OF TECHNOLOGY SILCHAR'],{w:5.4,s:{bg:'#7c2a22',fg:'#f6efe2',k:.8}});
+  gateC(P.ar,{c:hex('#dbdad2'),cope:hex('#9c4a32')},4.5,'ARYABHATTA HOSTEL',{w:4.8,s:{bg:'#e9e4c8',fg:'#27357c',k:.8}});
+  // Aryabhatta court: a straight walk in from the gate, then a cross path that joins the doors of the two wings, all with a low kerb
+  {const c=hex('#a79d8c'),A=frame(-59.15,-136.1,-54.85,-136.1),B=frame(-69.75,-131.9,-49.55,-131.9),k=(a,b)=>{const F=frame(...a,...b),n=Math.ceil(F.L/1.2);for(let q=0;q<n;q++)run(F,F.L*q/n,F.L*(q+1)/n,-.3,.13,-.08,.08,J([.52,.5,.46],.05),2)};
+   pave(A,0,4.3,0,11.4,c,.86);pave(A,0,4.3,11.4,17,c,.86,(x,z)=>(Q.near(x,z,1)?.d??9)>.05);pave(B,0,20.2,0,4.2,c,.84);
+   for(const[a,b]of[[[-59.23,-147.1],[-59.23,-136.18]],[[-54.77,-147.1],[-54.77,-136.18]],[[-59.23,-136.18],[-66.6,-136.18]],[[-54.77,-136.18],[-52.7,-136.18]],[[-66.6,-131.82],[-52.7,-131.82]]])k(a,b)}
+  // paved link from the west door of CSE and ECE to the lane beside it
+  pave(frame(173,-75.6,177.4,-75.6),0,4.4,-6,0,PAVE,1,(x,z)=>(Q.near(x,z,1)?.d??9)>.03);
   {const D=P.drive;for(let i=0;i<D.length-1;i++){const a=D[i],b=D[i+1],A=D[Math.max(0,i-1)],B=D[Math.min(D.length-1,i+2)],n=(p,q)=>{const l=Math.hypot(q[0]-p[0],q[1]-p[1]);return[(q[1]-p[1])/l,-(q[0]-p[0])/l]},n0=n(A,b),n1=n(a,B);for(let j=0;j<4;j++){const h=(p,m,t)=>{const x=p[0]+m[0]*t,z=p[1]+m[1]*t;return[x,gy(x,z)+.055,z]},t0=-2.4+j*1.2,t1=t0+1.2;W.quad(h(a,n0,t1),h(b,n1,t1),h(b,n1,t0),h(a,n0,t0),[0,1,0],J(PAVE,.08),2);const m=h(a,n0,(t0+t1)/2);(S.paved??=[]).push([m[0]-.95,m[2]-.95,m[0]+.95,m[2]+.95])}for(const s of[-1,1]){const p=[a[0]+n0[0]*s*2.5,a[1]+n0[1]*s*2.5],q=[b[0]+n1[0]*s*2.5,b[1]+n1[1]*s*2.5];run(frame(...p,...q),0,Math.hypot(q[0]-p[0],q[1]-p[1]),-.4,.16,-.07,.07,i%2?[.62,.6,.55]:[.05,.05,.055],2)}}}
 
   // ---------- Old Gallery gate and path ----------

@@ -7,6 +7,7 @@ export function grass({S,ht,NOISE,wrap,GU,tint,DAY}){
  g.fillStyle=g.strokeStyle='#000';g.lineJoin='round';for(const r of S.roads){if(r.t&&r.w<15)continue;g.lineWidth=(r.w+.7)*s;g.beginPath();for(let i=0;i<r.p.length;i+=2)g[i?'lineTo':'moveTo'](X(r.p[i]),Z(r.p[i+1]));g.stroke()}
  g.lineWidth=2.4*s;for(const b of S.buildings){poly(b.p);g.fill();g.stroke()}g.lineWidth=2*s;for(const w of S.water){poly(w.p);g.fill();g.stroke()}
  g.fillStyle='#000';for(const p of S.paved||[])g.fillRect(X(p[0]),Z(p[1]),(p[2]-p[0])*s,(p[3]-p[1])*s);
+ g.lineWidth=3.4*s;for(const p of S.paths||[]){g.beginPath();g.moveTo(X(p[0]),Z(p[1]));g.lineTo(X(p[2]),Z(p[3]));g.stroke()}
  g.lineWidth=2.6*s;g.beginPath();g.moveTo(X(34),Z(-148.8));g.lineTo(X(-201),Z(-148.8));g.stroke();
  const d=g.getImageData(0,0,c.width,c.height).data,o=new Uint8Array(c.width*c.height);for(let i=0;i<o.length;i++)o[i]=d[i*4];const mk=new T.DataTexture(o,c.width,c.height,T.RedFormat,T.UnsignedByteType);mk.minFilter=mk.magFilter=T.LinearFilter;mk.unpackAlignment=1;mk.needsUpdate=true;c.width=c.height=1;
  const uC={value:new T.Vector3()},mesh=[];

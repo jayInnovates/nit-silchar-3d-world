@@ -92,7 +92,7 @@ export function places(W,G,S,hy){
     // arched blue windows and raised stair bays
     for(const u of[13,L-13]){W.box(F,u-3.4,u+3.4,y+3.9,y+15.2,0,.7,hex('#dcc69a'),8);W.box(F,u-3.7,u+3.7,y+15.2,y+15.6,-.3,1.0,red,8);for(let j=0;j<3;j++)G.quad(F.f(u-1.3,y+5+j*3.3,.72),F.f(u+1.3,y+5+j*3.3,.72),F.f(u+1.3,y+7+j*3.3,.72),F.f(u-1.3,y+7+j*3.3,.72),F.N,[.05,.10,.20])}
     put(F,L*.5,y+4.6,.32,13,1.0,'DEPARTMENT OF ELECTRONICS AND INSTRUMENTATION ENGINEERING');post(178.2,-52.4,-Math.PI/2,2.6,1.3,['DEPARTMENT OF ELECTRONICS AND','INSTRUMENTATION ENGINEERING','→']);
-    const c=by('Department of CSE and ECE')[0],C=front(c,-1,0),m=C.L/2;canopy(C,m-4,m+4,4.6,c.y+.35,3.3,{col:hex('#e4d9a8'),slab:hex('#dedbd2')});W.box(C,m-1.6,m+1.6,c.y+.35,c.y+3,.3,.36,DARK);put(C,m,c.y+4.03,4.63,7.6,.66,['DEPARTMENT OF CSE AND ECE','NITS SUPERCOMPUTING CENTRE'],{bg:'#24324a',fg:'#eef0f2',k:.78})}
+    const c=by('Department of CSE and ECE')[0],C=front(c,-1,0),m=C.L/2;canopy(C,m-4,m+4,3.4,c.y+.35,3.3,{col:hex('#e4d9a8'),slab:hex('#dedbd2')});W.box(C,m-1.6,m+1.6,c.y+.35,c.y+3,.3,.36,DARK);put(C,m,c.y+4.03,3.43,7.6,.66,['DEPARTMENT OF CSE AND ECE','NITS SUPERCOMPUTING CENTRE'],{bg:'#24324a',fg:'#eef0f2',k:.78})}
 
   // ---------- Mechanical, CDAC, Electrical, Civil and Mathematics ----------
   {const b=by('Department of Mechanical Engineering')[0],F=front(b,0,1),z=Math.max(...b.p.filter((_,i)=>i%2)),K=frame(407.2,z-.3,401.2,z-.3),y=b.y+.35;canopy(K,0,6,2.2,y,3.4,{});put(K,3,y+3.78,2.23,5.8,.5,'DEPARTMENT OF MECHANICAL ENGINEERING')}

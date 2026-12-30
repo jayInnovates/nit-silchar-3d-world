@@ -19,7 +19,7 @@ function balcony(W,G,F,u0,u1,Y,fh,c,o){const f=F.f,N=F.N,a=u0+.25,b=u1-.25,t=Y+f
   if(o.slot)W.box(F,x0+.3,x1-.3,Y+.44,Y+.56,D,D+.006,DK);
   if(rnd()<.35){const u=a+.3+rnd()*(b-a-1.2),q=pick([[.45,.08,.07],[.08,.18,.42],[.62,.6,.55],[.1,.32,.24],[.6,.42,.1]]);W.box(F,u,u+.45+rnd()*.5,top-.55,top+.06,D+.03,D+.045,q)}}
 function face(W,G,F,y,fl,o,c){const n=Math.max(1,Math.round(F.L/o.bay)),bw=F.L/n,H=fl*o.fh,K=o.K;
-  for(let j=0;j<fl;j++){const Y=y+j*o.fh;for(let i=0;i<n;i++){const a=i*bw,b=a+bw,m=(i+(o.off||0))%o.pat.length,k=n<3?(i%2?'w':'s'):o.pat[m],w=J(c||o.wall,.03);if(k==='b')balcony(W,G,F,a,b,Y,o.fh,w,o);else if(k==='s')win(W,G,F,a,b,Y,o.fh,w,o,.7,1.0,1.3);else win(W,G,F,a,b,Y,o.fh,w,o,o.ww||1.5,o.wh||1.4)}
+  for(let j=0;j<fl;j++){const Y=y+j*o.fh;for(let i=0;i<n;i++){const a=i*bw,b=a+bw,m=(i+(o.off||0))%o.pat.length,k=!j&&o.pat[m]==='b'&&o.door?.(F,a,b)?'w':n<3?(i%2?'w':'s'):o.pat[m],w=J(c||o.wall,.03);if(k==='b')balcony(W,G,F,a,b,Y,o.fh,w,o);else if(k==='s')win(W,G,F,a,b,Y,o.fh,w,o,.7,1.0,1.3);else win(W,G,F,a,b,Y,o.fh,w,o,o.ww||1.5,o.wh||1.4)}
     if(o.band)W.box(F,-.02,F.L+.02,Y+o.fh-.14,Y+o.fh+.02,0,o.band,o.trim,K)}
   if(o.pil)for(let i=0;i<=n;i++){const u=Math.min(F.L-.2,Math.max(.2,i*bw));W.box(F,u-.2,u+.2,y,y+H,0,.14,o.pil,K)}
   for(let i=1;i<n;i+=3)W.box(F,i*bw+.12,i*bw+.22,y,y+H+.4,.02,.12,[.17,.14,.12],5);
@@ -57,13 +57,13 @@ export function olderHostels(W,G,S,hy){const signs=[],gy=(x,z)=>hy(x,z)+.35;
     face(W,G,A.e,y,fl,o);face(W,G,A.w,y,fl,o);hip(W,r,y+fl*fh,3.3,1.15,hex('#5d463a'),1);const F=A.s,m=F.L/2;porch(W,F,m-3.4,m+3.4,y,2.6,{col:hex('#b98a55'),slab:hex('#a98253')});put(F,m,y+3.33,2.94,5.4,.95,['GENESIS','(BOYS HOSTEL NO - 1)'],{bg:'#eceae4',fg:'#23262b',k:.88});
     block(W,G,[-164,-203,-125,-189],y,1,{...o,fh:4.2});hip(W,[-164,-203,-125,-189],y+4.2,2.4,.8,hex('#2f6b48'),4);block(W,G,[-150,-189,-142,-183],y,2,o,'ns')}
   // Aryabhatta Hostel: white wings, big dark windows, red-tile eaves
-  {const ar={K:8,bay:3.5,fh:3.1,wall:hex('#dbdad2'),trim:hex('#cfcec6'),fr:hex('#d8d8d2'),pat:['w','w','b'],ww:2.0,wh:1.5,taper:0,bd:.7,band:.1,ph:.25,plinth:hex('#6c6a64'),roof:1};
+  {const ar={K:8,bay:3.5,fh:3.1,wall:hex('#dbdad2'),trim:hex('#cfcec6'),fr:hex('#d8d8d2'),pat:['w','w','b'],ww:2.0,wh:1.5,taper:0,bd:.7,band:.1,ph:.25,plinth:hex('#6c6a64'),roof:1,door:(F,a,b)=>{const p=F.f((a+b)/2,0,0);return[[-69.8,-133.8],[-49.5,-134.9]].some(d=>Math.hypot(p[0]-d[0],p[2]-d[1])<4.6)}}; // no ground-floor balcony beside the two court doors
     S.buildings.forEach(b=>{if(b.s!=='arya')return;const p=b.p,r=[Math.min(p[0],p[2],p[4],p[6]),Math.min(p[1],p[3],p[5],p[7]),Math.max(p[0],p[2],p[4],p[6]),Math.max(p[1],p[3],p[5],p[7])],y=gy(-50,-110),t=block(W,G,r,y,4,ar),Q=sides(...r);
       for(const k in Q){const F=Q[k],f=F.f;W.quad(f(-1,t-.35,1.05),f(F.L+1,t-.35,1.05),f(F.L,t+.95,0),f(0,t+.95,0),null,hex('#9c4a32'),1);W.quad(f(-1,t-.35,1.05),f(F.L+1,t-.35,1.05),f(F.L,t-.35,0),f(0,t-.35,0),[0,-1,0],ar.trim,0);W.box(F,0,F.L,t,t+.95,-.2,0,ar.trim,8);W.box(F,-1,F.L+1,t-.42,t-.33,1.0,1.08,[.2,.17,.14],5)}});
-    const F=frame(-85,-121,-60,-121);put(F,14,gy(-50,-110)+3*3.1+.35,.2,4,.5,'ARYABHATTA HOSTEL',{bg:'#e9e4c8',fg:'#27357c',k:.8})}
+    const F=frame(-85,-121,-60,-121);put(F,19.9,gy(-50,-110)+3*3.1+.35,.2,5,.62,'ARYABHATTA HOSTEL',{bg:'#e9e4c8',fg:'#27357c',k:.8})}
   // mossy boundary walls, footpath slabs and the canteen kiosk along the hostel road
   const wall=(x0,z0,x1,z1)=>{const F=frame(x0,z0,x1,z1),n=Math.ceil(F.L/3.6);for(let i=0;i<n;i++){const a=F.L*i/n,b=F.L*(i+1)/n,p=F.f((a+b)/2,0,0),y=hy(p[0],p[2]);if((S.paths||[]).some(q=>{const l=(q[2]-q[0])**2+(q[3]-q[1])**2||1,t=Math.max(0,Math.min(1,((p[0]-q[0])*(q[2]-q[0])+(p[2]-q[1])*(q[3]-q[1]))/l));return Math.hypot(q[0]+(q[2]-q[0])*t-p[0],q[1]+(q[3]-q[1])*t-p[2])<2.4}))continue;W.box(F,a,b,y-1,y+1.55,-.1,.1,J(hex('#cda56a'),.07),8);W.box(F,a,b,y+1.55,y+1.64,-.15,.15,J(MOSS,.25),2);W.box(F,a-.16,a+.16,y-1,y+1.75,-.17,.17,J(hex('#bf965c'),.06),8)}};
-  for(const[a,b]of[[34,-20],[-27,-44],[-62,-88],[-96,-132],[-157,-200]])wall(a,-145.4,b,-145.6);for(const[a,b]of[[30,-14],[-86,-100],[-107,-134],[-156,-196]])wall(a,-163.6,b,-163.4);
+  wall(34,-147.5,-54.4,-147.5);wall(-59.6,-147.5,-92.5,-147.5);for(const[a,b]of[[-96,-132],[-157,-200]])wall(a,-145.4,b,-145.6);for(const[a,b]of[[30,-14],[-86,-100],[-107,-134],[-156,-196]])wall(a,-163.6,b,-163.4);
   for(let x=32;x>-200;x-=1.3){const y=hy(x,-148.6);W.box(frame(x,-149.3,x-1.24,-149.3),0,1.24,y-.3,y+.14+rnd()*.03,0,1.1,J([.27,.255,.23],.12),2)}
   {const r=[-100,-144,-93,-138.6],y=gy(-96,-141),t=block(W,G,r,y,1,{K:8,bay:3,fh:2.7,wall:hex('#c9a56e'),trim:hex('#8a5b3a'),fr:hex('#443a30'),pat:['w'],ww:1.8,ph:.3,roof:1});hip(W,r,t,1.7,.8,hex('#a5422f'),1);put(sides(...r).n,3.5,y+2.45,.12,6.4,.6,'SNACKS  ·  TEA  ·  COLD DRINKS',{bg:'#c8931d',fg:'#7c1512',k:.7})}
   return signs}

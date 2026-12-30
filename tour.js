@@ -1,5 +1,5 @@
 // Places seen in public student campus-tour videos: the tapri and shop row before T-Point, SRIJAN, SBI, the workshop door,
-// the basketball court, the food-court shed, hostel gates and the tea stall outside the main gate.
+// the basketball court, the food-court shed, hostel gates and the tea stall by Hostel 1.
 import{hex,rnd,frame,edges,prism}from'./build.js';
 import{portal}from'./doors.js';
 const J=(c,j=.05)=>{const k=1+(rnd()-.5)*2*j;return c.map(x=>x*k)},M=v=>v.map(x=>-x);
@@ -71,7 +71,6 @@ export function tour(W,G,S,hy,P){const signs=[],gy=(x,z)=>Math.max(hy(x,z),.35),
   for(const e of P.big){const m=/Boys Hostel (6|7)/.exec(e.b.n||'');if(!m||!e.board||!e.path)continue;const[x0,z0,x1,z1]=e.path,l=Math.hypot(x1-x0,z1-z0);if(l<7)continue;const ux=(x1-x0)/l,uz=(z1-z0)/l,X=x1-ux*2.6,Z=z1-uz*2.6,F=frame(X-uz*2.2,Z+ux*2.2,X+uz*2.2,Z-ux*2.2),K=F.N[0]*ux+F.N[2]*uz>0?F:frame(X+uz*2.2,Z-ux*2.2,X-uz*2.2,Z+ux*2.2),y=gy(X,Z),or=hex('#b5562a');
     for(const u of[-.25,4.4])W.box(K,u-.05,u+.3,y-1,y+2.05,-.17,.17,J(hex('#c08a6a')),8);for(const s of[0,1]){const a=K.f(s?4.35:.05,0,0),q=K.f(s?4.75:-.35,0,-1.9),L=frame(a[0],a[2],q[0],q[2]);for(let i=0;i<=11;i++)W.box(L,i*L.L/11-.018,i*L.L/11+.018,y+.1,y+1.75+.012*i*i*.2,-.018,.018,or,5);for(const Y of[.15,.9,1.6])W.box(L,0,L.L,y+Y,y+Y+.05,-.02,.02,or,5)}
     const N={...K};for(const u of[5.1,6.9])post(N,u,.1,y-.6,y+1.9,[.3,.3,.3],.035);W.box(N,5,7,y+1.05,y+1.9,.07,.12,[.07,.2,.14],5);put(N,6,y+1.48,.135,1.95,.8,['HOSTEL - '+m[1],'छात्रावास - '+(m[1]==='6'?'६':'७')],{bg:'#1c4d38',fg:'#eef3ea',k:.82})}
-  // ---- tea stall outside the main gate, on open ground beside the highway at NIT Point
-  {let m=null;for(let x=896;x<965;x+=1)for(let z=-222;z<-150;z+=1){const n=P.near(x,z,1);if(!n||n.d<4.2||n.d>6.5)continue;const dx=(n.X-x)/(n.d+n.w),dz=(n.Z-z)/(n.d+n.w);let ok=true;for(let a=-3;a<=3&&ok;a+=.75)for(let d=-1.8;d<=3.2;d+=.7){const X=x-dz*a+dx*d,Z=z+dx*a+dz*d;if(P.inside(X,Z)||(P.near(X,Z,1)?.d??9)<.9||Math.abs(hy(X,Z)-hy(x,z))>.55){ok=false;break}}if(!ok)continue;const s=Math.hypot(x-935,z+198);if(!m||s<m.s)m={s,x,z,dx,dz}}
-    if(m){const{x,z,dx,dz}=m,a=[x-dx*1.4+dz*2.1,z-dz*1.4-dx*2.1],b=[x-dx*1.4-dz*2.1,z-dz*1.4+dx*2.1];let F=frame(...a,...b);if(F.N[0]*dx+F.N[2]*dz<0)F=frame(...b,...a);tapri(F,0,4.2,2.1,gy(x,z)+.06,['CHAI TAPRI','CHAI  ·  BUN  ·  BISCUIT'],{tarp:'#2c7a4f',back:'#8a5a3a',bg:'#1c4f94',fg:'#ffffff'});S.tapri2=[x,z]}}
+  // ---- tea stall on the hostel road, just past Hostel 1 and before the turn to Hostel 9, facing the road
+  {const F=frame(-198,-165,-203,-165),y=Math.max(gy(-198,-161),gy(-203,-161),gy(-198,-165),gy(-203,-165))+.06;tapri(F,0,5,2.2,y,['CHAI TAPRI','CHAI  ·  BUN  ·  BISCUIT'],{tarp:'#2c7a4f',back:'#8a5a3a',bg:'#1c4f94',fg:'#ffffff'})}
   return signs}

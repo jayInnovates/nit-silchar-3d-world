@@ -30,10 +30,13 @@ export function planDoors(S,hy){
     const o=ST[s]||ST.cream,R=pts(b.p),halls=s==='h9'?HALLS.filter(h=>{const c=[h[0],h[1]];return R.some((p,i)=>{const q=R[(i+1)%R.length],F=frame(...p,...q),t=(c[0]-p[0])*F.U[0]+(c[1]-p[1])*F.U[2],d=Math.abs((c[0]-p[0])*F.N[0]+(c[1]-p[1])*F.N[2]);return d<1&&t>2&&t<F.L-2})}):[];let m=null;
     R.forEach((p,i)=>{const F=frame(...p,...R[(i+1)%R.length]);if(F.L<3)return;const bay=o.bay||3.2,n=Math.max(1,Math.round(F.L/bay)),bw=F.L/n;for(let k=0;k<n;k++){const u=(k+.5)*bw,c=F.f(u,0,0);
       for(const D of[3,1.5,.3]){const w=Math.min(D>2?5.4:D>1?4.2:3.2,2*Math.min(u,F.L-u)+.3);if(w<2.5||(D>2&&w<4.4))continue;if(!free(F,u,w,D))continue;const q=F.f(u,0,D+1),r=near(q[0],q[2],4);let sc=(r?Math.max(0,r.d):150)+(r&&(r.X-q[0])*F.N[0]+(r.Z-q[2])*F.N[2]<.3*Math.hypot(r.X-q[0],r.Z-q[2])?25:0)+Math.abs(u/F.L-.5)*7+(D>2?0:D>1?5:14)+(F.L<8?7:0);
+        if(s==='arya'){const ct=q[0]>-69.9&&q[0]<-49&&q[2]>-141&&q[2]<-117;if(F.N[2]<-.8&&!ct||!ct&&q[2]<-117)continue;if(ct){if(Math.abs(F.N[2])>.5)continue;sc+=Math.abs(q[2]+134)*6-500}} // the two wings open on the ends of the cross path
         if(halls.length)sc=Math.hypot(c[0]-halls[0][0],c[2]-halls[0][1])*20+(D>2?0:30);if(!m||sc<m.sc)m={sc,F,u,w,D,r,q};break}}});
+    if(m&&s==='arya'&&m.sc<-200)m.r=null;
     if(m)big.push({b,bi,o,...m,hall:halls[0]?.[2]});else(S.nodoor??=[]).push([b.n||s,b.p[0],b.p[1]])});
   // one name board for each place, over its best-placed door
   const best={};for(const e of big){const n=e.b.n;if(BOARD[n]&&(!best[n]||e.sc<best[n].sc))best[n]=e}for(const n in best)best[n].board=BOARD[n];for(const e of big)if(e.hall)e.board=[e.hall,/BOSE/.test(e.hall)?'BOYS HOSTEL - 9A':'BOYS HOSTEL - 9'];
+  {const b=S.buildings.find(b=>b.n==='Lecture block'),z=Math.min(b.p[1],b.p[3],b.p[5],b.p[7]),F=frame(418.4,z,452.9,z),K=F.N[2]<0?F:frame(452.9,z,418.4,z),n=Math.round(K.L/3.2),bw=K.L/n,u=(Math.floor(Math.abs(442.6-K.f(0,0,0)[0])/bw)+.5)*bw,q=K.f(u,0,4);big.push({b,bi:S.buildings.indexOf(b),o:ST[b.s],F:K,u,w:5.4,D:3,q,r:near(q[0],q[2],4),sc:0,board:BOARD['Lecture block']})}
   for(const e of big){const{F,u,w,D,r,q}=e;for(let a=-w/2-1;a<=w/2+1;a+=2)for(let d=0;d<=D+3;d+=2){const p=F.f(u+a,0,d);clear.push([p[0]-1.4,p[2]-1.4,p[0]+1.4,p[2]+1.4,0])}
     if(!r||r.d>42||r.d<1.2)continue;const L=Math.hypot(r.X-q[0],r.Z-q[2])-r.w+.25,ux=(r.X-q[0]),uz=(r.Z-q[2]),l=Math.hypot(ux,uz)||1;let ok=true;for(let t=0;t<L;t+=1){const x=q[0]+ux/l*t,z=q[2]+uz/l*t;if(inside(x,z)||hy(x,z)<.35){ok=false;break}}if(!ok)continue;
     e.path=[q[0],q[2],q[0]+ux/l*L,q[2]+uz/l*L];S.paths.push(e.path);for(let t=0;t<L;t+=1.4){const x=q[0]+ux/l*t,z=q[2]+uz/l*t;clear.push([x-1.7,z-1.7,x+1.7,z+1.7,0])}}
