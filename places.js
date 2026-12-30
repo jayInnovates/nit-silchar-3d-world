@@ -4,6 +4,7 @@ import{hex,rnd,frame,cap,edges,facade,prism}from'./build.js';
 import{hip4}from'./vlog.js';
 import{bike}from'./older.js';
 import{portal}from'./doors.js';
+import{court}from'./court.js';
 const J=(c,j=.05)=>{const k=1+(rnd()-.5)*2*j;return c.map(x=>x*k)},M=v=>v.map(x=>-x);
 const sides=(x0,z0,x1,z1)=>({n:frame(x0,z0,x1,z0),e:frame(x1,z0,x1,z1),s:frame(x1,z1,x0,z1),w:frame(x0,z1,x0,z0)});
 const BLUE={bg:'#1d3f9a',fg:'#f3f5fa',k:.74},DARK=[.05,.05,.052];
@@ -111,4 +112,5 @@ export function places(W,G,S,hy){
   {const b=by('Kendriya Vidyalaya')[0],y=b.y+.35,li=hex('#b9a9c2');for(const[x,z]of[[91.2,-561.6],[139.4,-555.4],[132.8,-514.8],[84.6,-522.4]])prism(W,G,x,z,y-1,3.5,8,13,{wall:li,trim:hex('#d9d2de'),top:hex('#9cc0ae'),rot:.5});
     const pan=(x0,z0,x1,z1)=>G.quad([x0,y+10.35,z1],[x1,y+10.35,z1],[x1,y+11.7,z0],[x0,y+11.7,z0],null,[.02,.035,.09]);for(const[x0,z0,n,w,d]of[[80,-545,1,7,7],[80,-536,1,7,7],[91,-545,1,6,7],[91,-536,1,6,7],[113,-558,3,7,5],[125,-539.5,2,8,8],[125,-527,2,8,7],[92,-520,1,8,4],[104,-518.5,2,8,4]])for(let i=0;i<n;i++)pan(x0+i*(w+.5),z0,x0+i*(w+.5)+w,z0+d);
     const F=frame(87,-517,129,-509.5),m=F.L*.45,g=F.N[2]>0?F:frame(129,-509.5,87,-517);canopy(g,m-5,m+5,3,y,3.4,{});put(g,m,y+3.77,3.03,10,.66,'KENDRIYA VIDYALAYA',{bg:'#6b1c24',fg:'#f2ead8',k:.8})}
+  court(W,G,S,hy,put);
   return signs}

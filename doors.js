@@ -11,7 +11,7 @@ const GRN=hex('#6d8a63');
 const HALLS=[[-185,-267.5,'SRINIVASA RAMANUJAN HALL'],[-142,-276.8,'JAGADISH CHANDRA BOSE HALL'],[-179.5,-343.5,'C. V. RAMAN HALL'],[-196,-388,'VIKRAM SARABHAI HALL']];
 const NIT='NATIONAL INSTITUTE OF TECHNOLOGY SILCHAR';
 const BOARD={'Estate Branch':['ESTATE BRANCH'],'Guest House':['GUEST HOUSE',NIT],'Girls Hostel 4 (formerly Boys Hostel 5)':['GIRLS HOSTEL - 4',NIT],'Science Building (Physics and Chemistry)':['PHYSICS  ·  CHEMISTRY',NIT],'Old Library':['OLD LIBRARY'],
-  'Health Centre':['HEALTH CENTRE','स्वास्थ्य केन्द्र'],'New Girls Hostel':['GIRLS HOSTEL',NIT],'Boys Hostel 6 (Rollicksome)':['BOYS HOSTEL - 6',NIT],'Boys Hostel 7':['BOYS HOSTEL - 7',NIT],'Lecture block':['LECTURE BLOCK'],'Technology Innovation Hub and Food Court':['TECHNOLOGY INNOVATION HUB'],
+  'Health Centre':['HEALTH CENTRE','स्वास्थ्य केन्द्र'],'New Girls Hostel':['GIRLS HOSTEL',NIT],'Boys Hostel 6 (Rollicksome)':['BOYS HOSTEL - 6',NIT],'Boys Hostel 7':['BOYS HOSTEL - 7',NIT],'Lecture block':['LECTURE BLOCK'],
   'Department of Electrical Engineering':['ELECTRICAL ENGINEERING',NIT],'Aryabhatta / PG Hostel':['ARYABHATTA HOSTEL',NIT],'Girls Hostel 1 (Deigratia)':['GIRLS HOSTEL - 1',NIT],'Girls Hostel 2 (Reve Maison)':['GIRLS HOSTEL - 2',NIT],'Girls Hostel 3 (Kalpana Chawla Hall)':['GIRLS HOSTEL - 3',NIT]};
 export function planDoors(S,hy){
   const C=32,RG=new Map(),BG=new Map(),add=(m,k,v)=>{(m.get(k)||m.set(k,[]).get(k)).push(v)},SG=[];
@@ -56,7 +56,7 @@ export function drawDoors(W,G,S,hy,P){const signs=[],gy=(x,z)=>Math.max(hy(x,z),
   const put=(F,u,y,d,w,h,text,o)=>signs.push({text,w,h,p:F.f(u,y,d),ry:Math.atan2(F.N[0],F.N[2]),o});
   for(const e of P.big){const{b,F,u,w,D,o}=e,c=F.f(u,0,D+1),g=gy(c[0],c[2]);let y=b.s==='arya'?gy(-50,-110)+.02:b.y+.35;y=Math.max(y,g+.04);const k={...o,wall:o.trim};
     if(b.s==='h9')Object.assign(k,{trim:hex('#e9e6df'),wall:hex('#e9e6df'),hip:e.hall?GRN:0,stone:e.hall?[.09,.09,.095]:0,leaf:hex('#8a8d8e'),grille:!!e.hall});
-    else if(b.s==='health')Object.assign(k,{post:hex('#a56a5e'),wall:hex('#a56a5e'),stone:hex('#8c4a3c')});else if(b.s==='tih')Object.assign(k,{stone:[.5,.49,.47]});else if(b.s==='guest')Object.assign(k,{post:hex('#a4492e'),wall:hex('#a4492e')});
+    else if(b.s==='health')Object.assign(k,{post:hex('#a56a5e'),wall:hex('#a56a5e'),stone:hex('#8c4a3c')});else if(b.s==='guest')Object.assign(k,{post:hex('#a4492e'),wall:hex('#a4492e')});
     else if(b.s==='arya')Object.assign(k,{wall:hex('#dbdad2'),trim:hex('#cfcec6'),hip:D>2?hex('#9c4a32'):0});else if(['tri','cream','oldred','reve','kalpana','deig'].includes(b.s)&&D>2)k.hip=o.roof||hex('#a8533a');
     if(/Hostel/.test(b.n||''))k.grille=1;
     portal(W,G,F,u,y,w,D,k,g);nb++;
