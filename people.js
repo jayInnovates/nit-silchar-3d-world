@@ -77,7 +77,7 @@ export const posture=(f,t,w)=>{const e=w*w*(3-2*w);f.arm.rotation.set(0,0,.16+e*
 export const PROFS=[
  {sk:'#c99570',top:'#a9c4dc',leg:'#32363f',hr:'#8d8b88',brow:'#6f6c69',gl:'#2a2a2c',mo:'#8a8784',belly:.030,id:'#1f4fa0',pen:1,cut:.5,part:1,h:.99},
  {sk:'#c08a63',top:'#f0ede4',vest:'#6d2f2b',leg:'#4b443a',hr:'#4c4846',bald:1,mo:'#4a4644',belly:.045,book:'#234a7a',nose:1.1,h:.98},
- {sk:'#cd9c76',top:'#c6e4ef',line:'#98c8dc',leg:'#2b2f38',hr:'#15110f',mo:'#1d1714',part:1,pen:'#15171c',belly:.012,h:.83},
+ {sk:'#cd9c76',top:'#6fae7d',line:'#4f8d60',leg:'#2b2f38',hr:'#15110f',mo:'#1d1714',part:1,pen:'#15171c',belly:.012,h:.83},
  {sk:'#dcae88',top:'#f2f1ec',coat:'#3b4450',arm:'#3b4450',leg:'#20242b',hr:'#1c1816',beard:'#2a2320',gl:'#1f1f21',id:'#a3262c',h:1.15},
  {sk:'#a9744f',top:'#c8743a',kurta:1,leg:'#efe9da',hr:'#2b2523',id:'#1f4fa0',hl:-.06,h:.985}];
 // bend the right arm so the hand reaches (x,y,z), measured from the feet, elbow kept low and outside
