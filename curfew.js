@@ -63,8 +63,8 @@ let lampT=0,lampV=0,VP=V(0,0,0),hb=0;
 function agent(a,dt,px,pz,sp,lit){const N=R.N,w=a.k==='w',d=Math.hypot(px-a.x,pz-a.z),los=d<60&&clear(a.x,a.z,px,pz),top=w?N.v:4.5;a.t+=dt;let tv=0;
   if(a.st==='patrol'){const curious=a.sus>.30;tv=curious?0:a.pv;if(!curious){a.s+=a.v*dt*a.sg;if(a.s>a.hi){a.s=a.hi;a.sg=-1}if(a.s<a.lo){a.s=a.lo;a.sg=1}const p=at(R.r,a.s),e=1.0*a.sg;a.x=p[0]-p[3]*e;a.z=p[1]+p[2]*e;if(wall(a.x,a.z)){a.x=p[0];a.z=p[1]}a.want=Math.atan2(-p[2]*a.sg,-p[3]*a.sg)}
     a.look=curious&&los?wrapA(Math.atan2(a.x-px,a.z-pz)-a.yaw):Math.sin(a.t*(w?.75:.95)+a.i)*.50}
-  else if(a.st==='chase'){tv=(a.stun=(a.stun||0)-dt)>0?0:top;const see=los&&d<35*lit;if(see){a.last=[px,pz];a.lostT=0}else a.lostT+=dt;
-    if(see){const m=Math.min(d,a.v*dt),x=a.x+(px-a.x)/d*m,z=a.z+(pz-a.z)/d*m;if(!wall(x,z)){a.x=x;a.z=z}a.want=Math.atan2(a.x-px,a.z-pz);a.path=null}else{a.rp=(a.rp||0)-dt;if(!a.path||a.rp<0&&a.lostT<2){route(a,a.last);a.rp=1.1}if(follow(a,a.v,dt))tv=0}
+  else if(a.st==='chase'){tv=(a.stun=(a.stun||0)-dt)>0||R.st!=='go'?0:top;const see=los&&d<35*lit;if(see){a.last=[px,pz];a.lostT=0}else a.lostT+=dt;
+    if(see){const m=clamp(d-(w?1.2:.9),0,a.v*dt),x=a.x+(px-a.x)/(d||1)*m,z=a.z+(pz-a.z)/(d||1)*m;if(!wall(x,z)){a.x=x;a.z=z}a.want=Math.atan2(a.x-px,a.z-pz);a.path=null}else{a.rp=(a.rp||0)-dt;if(!a.path||a.rp<0&&a.lostT<2){route(a,a.last);a.rp=1.1}if(follow(a,a.v,dt))tv=0}
     a.look=los?clamp(wrapA(Math.atan2(a.x-px,a.z-pz)-a.yaw),-.7,.7):Math.sin(a.t*2.2)*.5;if(d<(w?1.75:1.25)&&los&&R.st==='go'){R.by=a.k;over(false)}
     if(a.lostT>4.2){a.st='search';a.wait=5.5;a.sus=.28;if(!C.ag.some(o=>o.st==='chase')){hint('You lost him. Keep quiet');chime(2)}}}
   else if(a.st==='search'){if(a.path&&!follow(a,a.v,dt))tv=top*.62;else{a.wait-=dt;a.look=Math.sin(a.t*1.4)*1.15;if(a.wait<0){a.st='back';route(a,at(R.r,a.s))}}if(tv)a.look=Math.sin(a.t*1.8)*.55}

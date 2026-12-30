@@ -16,20 +16,22 @@ export function figures({T,Part,soft}){
   const hand=(p,c,skin)=>{p.ball(c,.043,skin,.85,1.15,.62)};
   // resting left arm and a separate right arm that can wave; the right arm hangs along -y from its shoulder
   const armL=(p,col,skin,{cut=1,r=.052,sh=.200,y=1.238}={})=>{sh-=.018;const a=V(-sh,y,0),e=V(-sh-.075,y-.255,.02),w=V(-sh-.050,y-.485,-.055);p.ball(a.clone().add(V(.012,.004,0)),r*1.12,col,1.25,.95,1);p.rod(a,e,r,col,r*.86,14).ball(e,r*.86,cut<.55?skin:col);p.rod(e,w,cut<.55?r*.74:r*.86,cut<.55?skin:col,cut<1?r*.62:r*.74,14);hand(p,w.clone().add(V(0,-.040,-.008)),skin)};
-  const armR=(col,skin,{cut=1,r=.052,thumb=0,grip=0}={})=>{const g=new T.Group(),u=new Part(soft),f=new Part(soft);u.ball(V(-.012,.004,0),r*1.12,col,1.25,.95,1).rod(V(0,0,0),V(0,-.262,0),r,col,r*.86,14).ball(V(0,-.262,0),r*.86,cut<.55?skin:col);f.rod(V(0,0,0),V(0,-.235,0),cut<.55?r*.74:r*.86,cut<.55?skin:col,cut<1?r*.62:r*.74,14).ball(V(0,-.285,0),.047,skin,.92,1.12,.50);
+  const armR=(col,skin,{cut=1,r=.052,thumb=0,grip=0,line=0}={})=>{const g=new T.Group(),u=new Part(soft),f=new Part(soft);if(line)for(let i=0;i<14;i++){const c=Math.cos(i*.4488),q=Math.sin(i*.4488);u.rod(V(c*r,-.012,q*r),V(c*r*.865,-.258,q*r*.865),.0022,line,.0022,5);if(cut>=.55)f.rod(V(c*r*.865,-.004,q*r*.865),V(c*r*.745,-.232,q*r*.745),.0021,line,.0021,5)}u.ball(V(-.012,.004,0),r*1.12,col,1.25,.95,1).rod(V(0,0,0),V(0,-.262,0),r,col,r*.86,14).ball(V(0,-.262,0),r*.86,cut<.55?skin:col);f.rod(V(0,0,0),V(0,-.235,0),cut<.55?r*.74:r*.86,cut<.55?skin:col,cut<1?r*.62:r*.74,14).ball(V(0,-.285,0),.047,skin,.92,1.12,.50);
     if(grip){for(let i=0;i<4;i++)f.bend([V(.030,-.262-i*.021,-.018),V(.022,-.262-i*.021,-.058),V(-.026,-.262-i*.021,-.070)],.0105,skin,8);f.bend([V(-.034,-.262,-.012),V(-.046,-.270,-.040),V(-.030,-.276,-.068)],.0115,skin,8)}else if(thumb)f.ball(V(-.045,-.262,-.008),.017,skin,.8,2.0,.8);else for(let i=0;i<4;i++)f.rod(V(-.030+i*.020,-.318,0),V(-.038+i*.0255,-.372+Math.abs(i-1.4)*.010,0),.0098,skin,.0085,8);if(!grip)f.rod(V(-.036,-.275,0),V(-.066,-.312,-.004),.0105,skin,.009,8);
     const fm=new T.Group();fm.position.set(0,-.262,0);fm.add(f.mesh());g.add(u.mesh(),fm);g.userData.fore=fm;return g};
   const K={
-    // made-up professors, not copies of anyone: o = {sk skin, top shirt, leg trousers, hr hair, w woman in a saree, ...}
+    // generic professors, not portraits of anyone: o = {sk skin, top shirt, leg trousers, hr hair, w woman in a saree, ...}
     prof(b,h,o){const{sk,top,leg='#2f333c',hr='#23201f'}=o,arm=o.arm||top;if(!o.nl)shoes(b,o.shoe||'#2a1d15','#15100c');
       if(o.w==='saree'){lathe(b,[[.232,.045],[.236,.07],[.206,.40],[.198,.70],[.190,.86],[.190,1.00],[.194,1.14],[.174,1.265],[.112,1.340],[.058,1.370],[0,1.375]],o.saree,1,.80);b.add(new T.TorusGeometry(.238,.012,8,40),o.bd,M(0,.062,0,1,.80,1.7,Math.PI/2));for(let i=0;i<6;i++)b.rod(V(-.080+i*.030,.080,-.186),V(-.045+i*.017,.82,-.156),.0075,new T.Color(o.saree).multiplyScalar(.72),.005,6);
         lathe(b,[[.1905,1.00],[.1975,1.13],[.1770,1.268],[.1150,1.343]],top,1,.80);b.bend([V(.165,.84,-.095),V(.060,1.02,-.170),V(-.080,1.20,-.162),V(-.172,1.315,-.040),V(-.176,1.26,.090),V(-.150,.95,.155),V(-.140,.60,.170)],.034,o.saree,30).bend([V(.186,.80,-.092),V(.085,.985,-.182),V(-.052,1.160,-.184),V(-.160,1.305,-.078)],.011,o.bd,24)}
       else if(o.w){legs(b,leg,.060,.075);lathe(b,[[.215,.40],[.226,.41],[.212,.66],[.196,.88],[.192,1.02],[.198,1.14],[.180,1.265],[.118,1.340],[.060,1.372],[0,1.378]],top,1,.78);b.add(new T.CircleGeometry(.21,24),top,M(0,.41,0,1,.78,1,Math.PI/2));b.bend([V(-.150,.62,-.150),V(-.120,1.00,-.186),V(-.110,1.285,-.120),V(0,1.350,.075),V(.110,1.285,-.120),V(.120,1.02,-.186),V(.150,.70,-.150)],.030,o.sc,30)}
-      else{const B=o.belly||0;if(!o.nl)legs(b,leg);lathe(b,[[0,.74],[.192,.745],[.202+B*.6,.82],[.200+B,.97],[.210+B*.3,1.13],[.200,1.265],[.140,1.345],[.066,1.372],[0,1.375]],top,1,.76);lathe(b,[[.196,.728],[.199,.768]],'#1d1613',1,.76);b.box(V(0,.750,-.152),.040,.030,.012,'#b9a262');for(const s of[-1,1])b.add(new T.BoxGeometry(.072,.030,.018),new T.Color(arm).multiplyScalar(.94),M(s*.040,1.352,-.090,1,1,1,-.4,s*.35,s*-.42));
+      else{const B=o.belly||0;if(!o.nl)legs(b,leg);lathe(b,[[0,.74],[.192,.745],[.202+B*.6,.82],[.200+B,.97],[.210+B*.3,1.13],[.200,1.265],[.140,1.345],[.066,1.372],[0,1.375]],top,1,.76);lathe(b,[[.196,.728],[.199,.768]],'#1d1613',1,.76);b.box(V(0,.750,-.152),.040,.030,.012,'#b9a262');if(o.line)for(let i=0;i<44;i++){const c=Math.cos(i*.1428),q=Math.sin(i*.1428)*.76;b.bend([[.197,.77],[.2035+B*.6,.82],[.2015+B,.97],[.2115+B*.3,1.13],[.2015,1.265],[.143,1.343]].map(w=>V(c*w[0],w[1],q*w[0])),.0023,o.line,16)}
+        if(o.kurta){lathe(b,[[.214,.45],[.219,.46],[.212,.66],[.207,.80],[.205,.93]],top,1,.78);b.add(new T.CircleGeometry(.212,24),top,M(0,.46,0,1,.78,1,Math.PI/2))}
+        for(const s of[-1,1])b.add(new T.BoxGeometry(.072,.030,.018),new T.Color(arm).multiplyScalar(.94),M(s*.040,1.352,-.090,1,1,1,-.4,s*.35,s*-.42));
         if(o.vest){lathe(b,[[.200+B*.5,.775],[.210+B,.97],[.217+B*.3,1.13],[.205,1.262]],o.vest,1,.77);b.add(new T.BoxGeometry(.085,.16,.012),top,M(0,1.225,-.158,1,1,1,-.18))}
         if(o.coat){lathe(b,[[.216,.68],[.224,.82],[.222,1.0],[.226,1.14],[.212,1.272],[.150,1.345],[.085,1.374]],o.coat,1,.78);b.add(new T.BoxGeometry(.080,.44,.012),top,M(0,1.10,-.174,1,1,1,-.045));for(const s of[-1,1])b.add(new T.BoxGeometry(.052,.36,.014),new T.Color(o.coat).multiplyScalar(.82),M(s*.062,1.17,-.176,1,1,1,-.08,0,s*.13))}
         else if(!o.vest)for(let i=0;i<5;i++)b.ball(V(0,.86+i*.085,-.156-B*(i<3?.75:.25)-(i<4?.003:-.012)),.0062,'#eeeae0');
-        if(o.pen)b.box(V(-.090,1.150,-.152),.060,.060,.010,new T.Color(top).multiplyScalar(.92)).rod(V(-.082,1.165,-.160),V(-.082,1.205,-.156),.0045,'#22408c')}
+        if(o.pen)b.box(V(-.090,1.150,-.152),.060,.060,.010,new T.Color(top).multiplyScalar(.92)).rod(V(-.082,1.165,-.160),V(-.082,1.205,-.156),.0052,o.pen===1?'#22408c':o.pen)}
       if(o.id){const z=o.coat?-.186:-.178-(o.belly||0)*.8;b.bend([V(-.062,1.350,-.070),V(-.050,1.200,-.168),V(0,1.020,z)],.0048,o.id,16).bend([V(.062,1.350,-.070),V(.050,1.200,-.168),V(0,1.020,z)],.0048,o.id,16);b.box(V(0,.985,z-.004),.058,.078,.006,'#f4f3ee').box(V(0,1.000,z-.008),.024,.028,.003,'#9a7a62')}
       if(o.book){b.add(new T.BoxGeometry(.035,.25,.19),o.book,M(-.262,.80,-.075,1,1,1,.12));b.add(new T.BoxGeometry(.026,.24,.186),'#efeade',M(-.262,.802,-.080,1,1,1,.12))}
       if(o.book)armL(b,arm,sk,{cut:o.cut||1,r:.053,sh:.204});
@@ -40,7 +42,7 @@ export function figures({T,Part,soft}){
       if(o.mo)for(const s of[-1,1])h.bend([V(s*.004,-.060,-.186),V(s*.040,-.068,-.177),V(s*.078,-.086,-.150)],.0135,o.mo,8);
       if(o.beard){for(const s of[-1,1])h.bend([V(s*.147,.0,-.030),V(s*.134,-.082,-.072),V(s*.082,-.150,-.110),V(0,-.170,-.126)],.026,o.beard,14);h.ball(V(0,-.150,-.118),.042,o.beard,1.3,.8,.8)}
       if(o.w&&o.bindi)h.ball(V(0,.078,-.166),.008,o.bindi);if(o.gl)specs(h,o.gl,.037,.0032);if(o.w)for(const s of[-1,1])h.ball(V(s*.158,-.052,.008),.010,'#d9b24c');
-      return{arm:armR(arm,sk,{cut:o.cut||1,r:o.w?.047:.053,grip:1}),left:o.book?null:armR(arm,sk,{cut:o.cut||1,r:o.w?.047:.053}),sh:o.w?.182:.204}},
+      return{arm:armR(arm,sk,{cut:o.cut||1,r:o.w?.047:.053,grip:1,line:o.line}),left:o.book?null:armR(arm,sk,{cut:o.cut||1,r:o.w?.047:.053,line:o.line}),sh:o.w?.182:.204}},
     // a made-up security guard (cap, belt, whistle) or hostel warden (sweater, muffler); the legs are separate so they can walk
     guard(b,h,o){const r=K.prof(b,h,{...o,w:0,nl:1}),B=o.belly||0;
       if(o.w){h.ball(V(0,-.050,.130),.085,o.hr,1.15,.95,.8);for(const s of[-1,1])h.ball(V(s*.158,-.052,.008),.010,'#d9b24c')}
@@ -74,10 +76,10 @@ export const posture=(f,t,w)=>{const e=w*w*(3-2*w);f.arm.rotation.set(0,0,.16+e*
 // five made-up professors for the chai circle
 export const PROFS=[
  {sk:'#c99570',top:'#a9c4dc',leg:'#32363f',hr:'#8d8b88',brow:'#6f6c69',gl:'#2a2a2c',mo:'#8a8784',belly:.030,id:'#1f4fa0',pen:1,cut:.5,part:1,h:.99},
- {sk:'#d3a27c',top:'#7a2136',saree:'#1f6d63',bd:'#d9a93c',hr:'#2a2321',w:'saree',bun:1,gl:'#5a3a2a',bindi:'#a3182c',cut:.5,h:.98},
- {sk:'#a9744f',top:'#f0ede4',vest:'#6d2f2b',leg:'#4b443a',hr:'#4c4846',bald:1,mo:'#4a4644',belly:.045,book:'#234a7a',nose:1.1,h:.83},
+ {sk:'#c08a63',top:'#f0ede4',vest:'#6d2f2b',leg:'#4b443a',hr:'#4c4846',bald:1,mo:'#4a4644',belly:.045,book:'#234a7a',nose:1.1,h:.98},
+ {sk:'#cd9c76',top:'#c6e4ef',line:'#98c8dc',leg:'#2b2f38',hr:'#15110f',mo:'#1d1714',part:1,pen:'#15171c',belly:.012,h:.83},
  {sk:'#dcae88',top:'#f2f1ec',coat:'#3b4450',arm:'#3b4450',leg:'#20242b',hr:'#1c1816',beard:'#2a2320',gl:'#1f1f21',id:'#a3262c',h:1.15},
- {sk:'#b9835c',top:'#c8743a',leg:'#efe9da',sc:'#f2e6c4',hr:'#3a3432',w:'kurta',bindi:'#5a1622',id:'#1f4fa0',h:.985}];
+ {sk:'#a9744f',top:'#c8743a',kurta:1,leg:'#efe9da',hr:'#2b2523',id:'#1f4fa0',hl:-.06,h:.985}];
 // bend the right arm so the hand reaches (x,y,z), measured from the feet, elbow kept low and outside
 export function reach(T,f,x,y,z){const a=.262,b=.285,t=new T.Vector3(x,y,z).sub(f.arm.position),d=Math.min(a+b-.004,Math.max(.10,t.length())),q=Math.PI-Math.acos(Math.max(-1,Math.min(1,(a*a+b*b-d*d)/(2*a*b))));f.fore.rotation.set(q,0,0);
   const H=new T.Vector3(0,-a-b*Math.cos(q),-b*Math.sin(q)).normalize(),X=new T.Vector3(1,0,0),P=H.clone().cross(X),h=t.normalize(),p=new T.Vector3(.55,-1,.25);p.addScaledVector(h,-p.dot(h)).normalize();const x2=p.clone().cross(h);

@@ -30,7 +30,7 @@ On a phone, use the on-screen buttons.
 
 This is an unofficial student project, not made or approved by the institute. Building outlines, roads and terrain come from open map data. Many heights, colours and door positions are estimates, so please report mistakes in the [feedback form](https://docs.google.com/forms/d/e/1FAIpQLSct6AzbLQLwF5e6U83bwNhvpXRNeF7t-UgV3HptZWql9GZ2Xg/viewform).
 
-The people in the game are cartoon figures placed for fun. No real person has endorsed this project. The professors, guards and warden are made up and not based on anyone. The ramps, rings and buoys on the lake, the parked scooty, the lamp light and the weather are also made up for the game.
+The people in the game are cartoon figures placed for fun. No real person has endorsed this project. The professors, guards and warden are generic cartoon figures, not portraits of real people. The ramps, rings and buoys on the lake, the parked scooty, the lamp light and the weather are also made up for the game.
 
 ## How it was made
 
