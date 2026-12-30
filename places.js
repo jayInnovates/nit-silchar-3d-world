@@ -40,9 +40,9 @@ export function places(W,G,S,hy){
     cap(W,[[r[0]-.4,r[1]-.4],[r[2]+.2,r[1]-.4],[r[2]+.2,r[3]+.4],[r[0]-.4,r[3]+.4]],[],y+.02,hex('#7c756b'),2);for(const k in Q){W.box(Q[k],-.4,Q[k].L+.4,y-2.5,y+.02,-.5,.4,hex('#8c8377'),2);W.box(Q[k],0,Q[k].L,y+3.0,y+fh+.1,-.45,.02,J(peach,.02),8);const n=Math.round(Q[k].L/3.9);for(let i=0;i<=n;i++){const u=Math.min(Q[k].L-.25,Math.max(.25,i*Q[k].L/n));W.box(Q[k],u-.25,u+.25,y-1,y+3.05,-.48,.03,J(peach,.05),8)}}
     cap(W,[[r[0],r[1]],[r[2],r[1]],[r[2],r[3]],[r[0],r[3]]],[],y+3.4,hex('#9b8d78'),0,-1);
     for(const k in K)facade(W,G,K[k],y,1,{wall:cream,trim:tr,bay:4.2,ww:1.7,wh:1.35,fh:3.4,sill:1,min:1});
-    for(const[k,u]of[['w',K.w.L/2],['n',K.n.L*.36]]){const F=K[k],E={...F,f:(a,Y,d)=>F.f(a,Y,d+.3)};W.box(F,u-2,u+2,y,y+3.3,0,.3,cream,8);portal(W,G,E,u,y,3.6,.3,{dw:2.4,wall:tr,trim:tr,leaf:hex('#5a3522'),stone:hex('#7c756b')},y)}
+    for(const[k,u]of[['n',K.n.L*.36]]){const F=K[k],E={...F,f:(a,Y,d)=>F.f(a,Y,d+.3)};W.box(F,u-2,u+2,y,y+3.3,0,.3,cream,8);portal(W,G,E,u,y,3.6,.3,{dw:2.4,wall:tr,trim:tr,leaf:hex('#5a3522'),stone:hex('#7c756b')},y)}
     for(const k in Q)facade(W,G,Q[k],y+fh,1,{wall:cream,trim:tr,bay:3.9,ww:1.9,wh:1.4,fh:3.5,shade:.5,slab:.25,min:1,np:1});hip4(W,r,y+fh+3.5,3.9,1.2,roofR,1);
-    for(const[k,u]of[['w',Q.w.L/2],['n',Q.n.L*.36]]){const F=Q[k];put(F,u,y+3.4,.06,7,.72,'OLD GALLERY',{bg:'#e9e4c8',fg:'#24416f',k:.78});W.box(F,u-2.2,u+2.2,y-1,y-.12,.4,.8,hex('#8c8377'),2)}for(let i=0;i<4;i++)bike(W,Q.w,1.4+i*1.05,y-.32,2.6)}
+    for(const[k,u]of[['n',Q.n.L*.36]]){const F=Q[k];put(F,u,y+3.4,.06,7,.72,'OLD GALLERY',{bg:'#e9e4c8',fg:'#24416f',k:.78});W.box(F,u-2.2,u+2.2,y-1,y-.12,.4,.8,hex('#8c8377'),2)}}
 
   // ---------- Fair Price Shop (FPS): two eight-sided halls standing on pillars, shops underneath, rooms above ----------
   {const y=gy(310,-147)+.35,R=10.2,oct=(x,r)=>[...Array(8)].map((_,i)=>{const a=(i+.5)/8*6.28318;return[x+Math.cos(a)*r,-148+Math.sin(a)*r]}),pave=(x0,z0,x1,z1)=>{(S.paved??=[]).push([x0,z0,x1,z1]);for(let x=x0;x<x1-.1;x+=1.1)for(let z=z0;z<z1-.1;z+=1.1){const h=(a,b)=>[a,gy(a,b)+.06,b];W.quad(h(x,z+1.1),h(x+1.1,z+1.1),h(x+1.1,z),h(x,z),[0,1,0],J([.27,.255,.23],.12),2)}};
