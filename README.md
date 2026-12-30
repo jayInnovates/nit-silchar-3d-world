@@ -6,7 +6,7 @@ An interactive 3D recreation of the National Institute of Technology Silchar cam
 
 ![The campus from the air](preview.jpg)
 
-Fly around like a map, walk at street level, or ride a bicycle. There are six riding levels, day and evening light, and original music.
+Fly around like a map, walk at street level, ride a bicycle, or drive a speedboat on Indie Lake. The day runs by itself from morning to evening to night, and some mornings it rains. There are six riding levels, a 90-second boat stunt run, three night missions called Escape the Warden, and original music.
 
 ## Controls
 
@@ -15,7 +15,13 @@ Fly around like a map, walk at street level, or ride a bicycle. There are six ri
 | Drag, scroll | Move and zoom |
 | B | Get on or off the bicycle |
 | W A S D, Shift | Ride and boost |
-| G | Levels |
+| O | Speedboat on or off |
+| Space, Shift | Boat: drift and tricks in the air, turbo |
+| T | Boat: 90-second stunt run |
+| Y | Next time of day |
+| U | Rain on or off |
+| X | Headlight on or off, during a night mission |
+| G | Levels and night missions |
 | M | Music on or off |
 
 On a phone, use the on-screen buttons.
@@ -24,7 +30,7 @@ On a phone, use the on-screen buttons.
 
 This is an unofficial student project, not made or approved by the institute. Building outlines, roads and terrain come from open map data. Many heights, colours and door positions are estimates, so please report mistakes in the [feedback form](https://docs.google.com/forms/d/e/1FAIpQLSct6AzbLQLwF5e6U83bwNhvpXRNeF7t-UgV3HptZWql9GZ2Xg/viewform).
 
-The people in the game are cartoon figures placed for fun. No real person has endorsed this project.
+The people in the game are cartoon figures placed for fun. No real person has endorsed this project. The professors, guards and warden are made up and not based on anyone. The ramps, rings and buoys on the lake, the parked scooty, the lamp light and the weather are also made up for the game.
 
 ## How it was made
 

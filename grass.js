@@ -16,6 +16,7 @@ export function grass({S,ht,NOISE,wrap,GU,tint,DAY}){
   const G=new T.InstancedBufferGeometry();G.setAttribute('position',new T.BufferAttribute(new Float32Array(P),3));G.setAttribute('normal',new T.BufferAttribute(new Float32Array(P.length).map((_,i)=>i%3===1?1:0),3));G.setAttribute('gk',new T.BufferAttribute(new Float32Array(K),2));G.setIndex(ix);const I=[];for(let j=0;j<N;j++)for(let i=0;i<N;i++){const a=i-N/2,b=j-N/2;if(Math.hypot(a,b)*sp<far+1&&Math.hypot(a,b)*sp>near-1.5)I.push(a,b)}G.setAttribute('gi',new T.InstancedBufferAttribute(new Float32Array(I),2));G.instanceCount=I.length/2;
   const m=new T.MeshLambertMaterial({side:T.DoubleSide});m.onBeforeCompile=q=>{Object.assign(q.uniforms,{uC,tGM:{value:mk},tHt:{value:ht},tT:{value:tint}});
    q.vertexShader=q.vertexShader.replace('#include <common>',`#include <common>
+uniform float uDay;
  attribute vec2 gk,gi;varying vec3 vG;uniform vec3 uC;uniform sampler2D tGM,tHt,tVis,tT;uniform float uTime;
  `+NOISE).replace('#include <begin_vertex>',`vec2 ce=floor(uC.xz/${sp})+gi;vec2 jt=vec2(h21(ce),h21(ce+37.7));vec2 wp=(ce+jt)*${sp};vec2 gu=(wp-vec2(${X0}.,${Z0}.))/vec2(${NX*C}.,${NZ*C}.);
  float mk=texture2D(tGM,(wp-vec2(${A[0]}.,${A[1]}.))/vec2(${A[2]-A[0]}.,${Z1-A[1]}.)).r;vec4 vs=texture2D(tVis,gu);float gy=texture2D(tHt,gu).r;float d=distance(wp,uC.xz);
@@ -25,7 +26,7 @@ export function grass({S,ht,NOISE,wrap,GU,tint,DAY}){
  if(uTime>0.){float g=vn(wp*.12-vec2(uTime*.9,uTime*.4));bl.xz+=vec2(.30,.14)*(g-.35)*hh*gk.x*gk.x+vec2(sin(uTime*4.+an*3.))*.012*gk.x*on;}
  vec3 transformed=vec3(wp.x+bl.x,gy+bl.y*hh-.01-(1.-on)*9.,wp.y+bl.z);
  vec3 tn=texture2D(tT,vec2(gu.x,1.-gu.y)).rgb;float tl=dot(tn,vec3(.3,.6,.1));vec3 hue=clamp(tn/max(tl,.004),.6,1.5);
- vG=mix(vec3(.045,.078,.018),mix(vec3(.15,.23,.045),vec3(.27,.27,.085),smoothstep(.55,.95,h21(ce+gk.y*7.)*.6+n2*.5)),gk.x)*mix(vec3(1.),hue,.35)*(.75+.5*gk.y)${DAY?'*vec3(1.6,1.7,1.75)':''};`);
+ vG=mix(vec3(.045,.078,.018),mix(vec3(.15,.23,.045),vec3(.27,.27,.085),smoothstep(.55,.95,h21(ce+gk.y*7.)*.6+n2*.5)),gk.x)*mix(vec3(1.),hue,.35)*(.75+.5*gk.y)*mix(vec3(1.),vec3(1.6,1.7,1.75),uDay);`);
    q.fragmentShader=q.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vG;').replace('#include <color_fragment>','diffuseColor.rgb=vG;').replace('#include <normal_fragment_begin>','vec3 normal=normalize(vNormal);vec3 nonPerturbedNormal=normal;')};
   const key='grass'+sp;wrap(m);m.customProgramCacheKey=()=>key;const M=new T.Mesh(G,m);M.frustumCulled=false;M.receiveShadow=true;M.castShadow=false;mesh.push(M)}
  return{mesh,set(p,y){uC.value.copy(p);for(const m of mesh)m.visible=y<45}}}
