@@ -34,7 +34,7 @@ export function crowd({X,bk,b,s,P,gnd,cupG,hint,quiet,night}){
     {w:'m',at:ring(5.15,1.5),to:[JX,JZ],do:'phone',h:1.02,skin:S1,hair:B0,hair2:'#5a4032',top:'#4a4f5a',tee:'#f1c84b',trim:'#c9ced8',leg:'#3a4a68',scarf:'#4a4f5a'},
     {w:'f',at:[26.27,0],bench:-.55,do:'bench',h:.97,skin:S1,hair:K0,hair2:K1,top:'#c2486f',tee:'#fff7f2',trim:'#ffe0ea',leg:'#2a3350',shoe:'#3a2028'},
     {w:'m',at:[26.27,0],bench:.45,do:'bench',h:1,skin:S2,hair:K0,hair2:K1,top:'#28527a',tee:'#eef2f5',trim:'#cfe3f5',leg:'#33343a',scarf:'#28527a'}];
-  const all=new T.Group();all.visible=false;X.folk.add(all);const F=[];
+  const all=new T.Group();all.visible=false;scene.add(all);const F=[];
   function build(q,i){const B=baseOf(q.w),o=B.o,f=q.w==='f',L={brown:i%3!==1,...q},gd=new Map(),G=(k,kind,g=B[k])=>{if(!gd.has(g))gd.set(g,dress(g,kind,o,L));return gd.get(g)},g=new T.Group(),mk=(ge,to=g,sh=true)=>{const m=new T.Mesh(ge,bk.soft);m.castShadow=sh;m.receiveShadow=true;to.add(m);return m},r={g,i,f,...q,thigh:[],shin:[],upA:[],foA:[],shoe:[],hand:[]};
     const fist=[q.do==='bench'&&f||q.do==='guitar',['chai','bench','guitar','phone'].includes(q.do)];for(const e of[0,1]){r.thigh.push(mk(G('thigh','body')));r.shin.push(mk(G('shin','body')));r.shoe.push(mk(G('shoe','shoe'),g,false));r.upA.push(mk(G('upA','body')));r.foA.push(mk(G('foA','body')));r.hand.push(mk(G(0,'hand',(fist[e]&&!(q.do==='bench'&&!e)?B.fist:B.open)[e]),g,false))}
     r.body=new T.Group();r.body.rotation.order='YXZ';g.add(r.body);mk(G('trunk','trunk'),r.body);r.head=new T.Group();r.head.rotation.order='YXZ';r.head.scale.setScalar(o.k);g.add(r.head);mk(G('face','face'),r.head,false);mk(G('hair','hair'),r.head);if(f){r.tail=mk(G('tail','mane'),r.head);r.tail.position.copy(B.TIE)}
