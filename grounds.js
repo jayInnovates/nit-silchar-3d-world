@@ -11,7 +11,7 @@ const dseg=(x,z,a,b)=>{const u=b[0]-a[0],v=b[1]-a[1],t=Math.max(0,Math.min(1,((x
 // C-shaped recess: straight wall, a half ring that swings in to two posts, gate between them. (x,z) lies on the wall line, (ox,oz) points to the road
 const cee=(x,z,ox,oz,w,R,D)=>{const T=[-oz,ox],P=(t,d)=>[x+T[0]*t+ox*d,z+T[1]*t+oz*d],e=w+.3;const arm=s=>[...Array(11)].map((_,i)=>{const a=i/10*PI/2;return P(s*(e+R*Math.sin(a)),-D*Math.cos(a))});return{P,w,R,D,e,half:e+R,arms:[arm(-1),arm(1)],ox,oz,x,z}};
 export function planGrounds(S){
-  const R18=S.roads[18].p,ew=[],ns=[];for(let i=0;i<R18.length;i+=2){const x=R18[i],z=R18[i+1];if(x>200&&x<500)ew.push([x,z]);if(z<-245&&z>-345&&x>20&&x<40)ns.push([x,z])}ew.sort((a,b)=>a[0]-b[0]);ns.sort((a,b)=>a[1]-b[1]);
+  const R18=[...S.roads[18].p,...(S.tp?.north?.p||[])],ew=[],ns=[];for(let i=0;i<R18.length;i+=2){const x=R18[i],z=R18[i+1];if(x>200&&x<500)ew.push([x,z]);if(z<-245&&z>-345&&x>20&&x<40)ns.push([x,z])}ew.sort((a,b)=>a[0]-b[0]);ns.sort((a,b)=>a[1]-b[1]);
   const lin=(L,k)=>q=>{const o=1-k;for(let i=0;i<L.length-1;i++)if(q<=L[i+1][k])return L[i][o]+(L[i+1][o]-L[i][o])*(q-L[i][k])/(L[i+1][k]-L[i][k]);return L[L.length-1][o]};
   const rz=lin(ew,0),rx=lin(ns,1),gz=x=>rz(x)+4.4,yz=x=>rz(x)-4.3,hx=z=>rx(z)-4.4,line=(a,b,f,st=3)=>{const n=Math.max(1,Math.round((b-a)/st));return[...Array(n+1)].map((_,i)=>{const q=a+(b-a)*i/n;return f(q)})};
   const G={rz,gz,yz,hx};
