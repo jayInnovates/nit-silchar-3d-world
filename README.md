@@ -38,7 +38,7 @@ Song: [Chhathi Maiya](https://archive.org/details/jamendo-616296) by [Kontraa](h
 
 ## Destruction mode
 
-Press the bomb button (or T), choose a grenade, one of three bombs or the bomber plane, and click a building. Each building is cut into hundreds of pieces that fly, fall and pile up. Everything is put back when you switch the mode off. It is only a cartoon game: the campus is empty in this mode, no people are shown, and the school, the Health Centre, the Kalam statue and the homes outside the campus cannot be hit. The damage is made up for fun and says nothing about how strong the real buildings are.
+Press the bomb button (or T), choose a grenade, one of three bombs or the bomber plane, and click a building. Each building is cut into hundreds of pieces that fly, fall and pile up. Everything is put back when you switch the mode off. It is only a cartoon game: the campus is empty in this mode, no people are shown, and the APJ Abdul Kalam statue, the school (Kendriya Vidyalaya), the Chhath Puja ghat and Food Court stage, the Health Centre, temples and everything outside the campus cannot be hit. The damage is made up for fun and says nothing about how strong the real buildings are.
 
 ## What is real and what is estimated
 

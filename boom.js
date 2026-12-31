@@ -2,7 +2,7 @@
 // into a few hundred pieces along uneven planes, each keeping its own bit of wall, window and roof and getting broken brick and
 // concrete faces inside. Pieces near the blast fly off, pieces with nothing left under them fall, and everything lands on the ground
 // and on other rubble. Nothing is changed for good: the original shapes are put back when the mode is switched off.
-const PRO=/Kendriya|Health Centre|Temple|Mandir|Masjid|Church/;
+const PRO=/Kendriya|Health Centre|Food Court|Temple|Mandir|Masjid|Church/,GHAT=[608,-288]; // the Food Court stage and the lake ghat are where Chhath Puja is held
 export const ARMS=[
   {id:'nade',n:'Grenade',R:4.6,pw:9,T:1.15,sh:.35},{id:'bomb',n:'Bomb',R:9,pw:13,T:1.5,sh:.7,s:1},{id:'heavy',n:'Heavy bomb',R:15,pw:17,T:1.7,sh:1.1,s:1.7},
   {id:'mega',n:'Mega bomb',R:27,pw:24,T:2.1,sh:1.7,s:2.9},{id:'plane',n:'Bomber plane',R:9.5,pw:14,T:1.9,sh:.6,s:1}];
@@ -142,7 +142,7 @@ export function boom({X,T,hint,wake,gnd,pick,ray,P,s,cv,near,wide,quiet}){
     warm=mats.map((m,i)=>{const g=new T.BufferGeometry();for(const[k,n]of[['position',3],['normal',3],['color',3],['aK',1],...(i?[['aL',1]]:[]),['skinWeight',4]])g.setAttribute(k,new T.BufferAttribute(new Float32Array(3*n),n));g.setAttribute('skinIndex',new T.BufferAttribute(new Uint16Array(12),4));const D=new Float32Array(64),t=new T.DataTexture(D,4,4,T.RGBAFormat,T.FloatType);t.needsUpdate=true;const k=new T.SkinnedMesh(g,m);k.bind({boneTexture:t,update(){},bones:[],dispose(){}},new T.Matrix4());k.frustumCulled=false;k.castShadow=k.receiveShadow=true;GR.add(k);return k});for(const k of['bomb']){const m=new T.Mesh(GE[k],gm);m.scale.setScalar(.001);m.frustumCulled=false;GR.add(m);warm.push(m)}puff([0,-300,0],.01,.3,[0,0,0],[0,0,0],0);chip.count=1;chip.setMatrixAt(0,M4.makeScale(0,0,0));warmN=3}
   let ring=null,warm=null,warmN=0;const SH=[];const fall=(k,from,to,A,T_,wait=0,sc=1,vx=null)=>{const m=new T.Mesh(GE[k==='nade'?'nade':'bomb'],gm);m.castShadow=true;m.scale.setScalar(k==='nade'?2.2:sc);m.visible=false;GR.add(m);SH.push({k,m,from,to,A,T:T_,t:-wait,vx,sp:rn(3,7)})};
   const UP=new T.Vector3(0,-1,0),surf=(x,z)=>max(gnd(x,z),top(x,z));
-  function ok(p){if(!p)return'Point at a building on the campus';if(!S.bound.inside(p.x,p.z))return'Only the campus can be hit, not the homes around it';const st=X.statueAt;if(st&&hypot(p.x-st[0],p.z-st[1])<11)return'The Kalam statue is protected';const B=list().find(B=>!B.ok&&box(B,p.x,p.z,3)&&off(B,p.x,p.z)<3);if(B)return/Kendriya/.test(B.b.n||'')||B.b.s==='kv'?'The school is protected':'This building is protected';return''}
+  function ok(p){if(!p)return'Point at a building on the campus';if(!S.bound.inside(p.x,p.z))return'Only the campus can be hit, not the homes around it';const st=X.statueAt;if(st&&hypot(p.x-st[0],p.z-st[1])<11)return'The Kalam statue is protected';if(hypot(p.x-GHAT[0],p.z-GHAT[1])<45)return'The Chhath Puja ghat is protected';const B=list().find(B=>!B.ok&&box(B,p.x,p.z,3)&&off(B,p.x,p.z)<3);if(B)return/Kendriya/.test(B.b.n||'')||B.b.s==='kv'?'The school is protected':/Food Court/.test(B.b.n||'')?'The Chhath Puja area is protected':'This building is protected';return''}
   // buildings that are about to be hit are cut up one per frame while the bomb is still in the air
   const PQ=[];function soon(x,z,m){for(const B of list())if(B.ok&&!B.q&&!PQ.includes(B)&&box(B,x,z,m))PQ.push(B)}
   function drop(p){const no=ok(p);if(no){hint(no);return false}if(SH.length>16||back)return false;const A=ARMS[arm],to=[p.x,p.y,p.z];soon(p.x,p.z,A.R*1.4);
