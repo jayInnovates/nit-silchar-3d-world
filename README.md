@@ -6,7 +6,7 @@ An interactive 3D recreation of the National Institute of Technology Silchar cam
 
 ![The campus from the air](preview.jpg)
 
-Fly around like a map, walk at street level, ride a bicycle, or drive a speedboat on Indie Lake. The day runs by itself from morning to evening to night, and some mornings it rains. There are six riding levels, a 90-second boat stunt run, three night missions called Escape the Warden, original background music, and a Chhath Puja scene.
+Fly around like a map, walk at street level, ride a bicycle, or drive a speedboat on Indie Lake. The day runs by itself from morning to evening to night, and some mornings it rains. There are six riding levels, a 90-second boat stunt run, three night missions called Escape the Warden, original background music, a Chhath Puja scene, and a destruction mode where buildings break apart with physics and are put back when you switch it off.
 
 ## Controls
 
@@ -23,6 +23,8 @@ Fly around like a map, walk at street level, ride a bicycle, or drive a speedboa
 | U | Rain on or off |
 | X | Headlight on or off, during a night mission |
 | J | Chhath Puja at the lake, on or off |
+| T | Destruction mode on or off (not in the boat) |
+| 1 to 5, click or Space | Destruction mode: choose the weapon, drop it |
 | G | Levels and night missions |
 | M | Music and nature sounds on or off |
 
@@ -33,6 +35,10 @@ On a phone, use the on-screen buttons.
 Press the sunrise button (or J) to see Chhath Puja at the lake near the main gate, where people of the campus celebrate it. In the evening the devotees offer arghya to the setting sun, at night families sit by the kosi, and at dawn they offer arghya to the rising sun. Press it again and the campus goes back to normal. The scene is made with respect: the people are made up and no deity is shown. The ghat, the decorations and the number of people are estimates.
 
 Song: [Chhathi Maiya](https://archive.org/details/jamendo-616296) by [Kontraa](https://www.jamendo.com/en/artist/593864), from Jamendo, [CC BY-ND 3.0](https://creativecommons.org/licenses/by-nd/3.0/), used unchanged.
+
+## Destruction mode
+
+Press the bomb button (or T), choose a grenade, one of three bombs or the bomber plane, and click a building. Each building is cut into hundreds of pieces that fly, fall and pile up. Everything is put back when you switch the mode off. It is only a cartoon game: the campus is empty in this mode, no people are shown, and the school, the Health Centre, the Kalam statue and the homes outside the campus cannot be hit. The damage is made up for fun and says nothing about how strong the real buildings are.
 
 ## What is real and what is estimated
 
