@@ -26,11 +26,13 @@ export function planGrounds(S){
     {k:'low',p:[[288.4,-157.6],[283.5,-157.6],[283.5,gz(283.5)],...line(286,464,x=>[x,gz(x)]),[465.9,gz(465.9)],[466.6,-182],[467.4,-170.5]],g:[[...G.gate,2.4]]},
     {k:'yard',p:[[274.9,-205],[273.6,yz(273.6)],...line(276,380,x=>[x,yz(x)]),[380,-213.9],[375.2,-213.7]],g:[[314.5,yz(314.5),2.9]]},
     {k:'cee',p:G.cse.arms[0]},{k:'cee',p:G.cse.arms[1]},{k:'cee',p:line(-110.75-G.cse.half-6,-110.75-G.cse.half,z=>[273.6,z])},{k:'cee',p:line(-110.75+G.cse.half,-110.75+G.cse.half+6,z=>[273.6,z])},
-    {k:'host',p:[...pv(-323.6,-300.6-g8.half)]},{k:'host',p:[...line(-300.6+g8.half,-262,h8),[22.7,-251.95-G.h4.half]]},{k:'host',p:[[22.7,-251.95+G.h4.half],[hx(-241.5),-239.5]]},...[0,1].map(i=>({k:'host',p:G.h4.arms[i]})),...[0,1].map(i=>({k:'hall',p:G.h9.arms[i]})),{k:'hall',p:[G.h9.P(-G.h9.half,0),G.h9.P(-G.h9.half-5,0)]},{k:'host',p:g8.arms[0]},{k:'host',p:g8.arms[1]}];
+    {k:'host',p:[...pv(-323.6,-300.6-g8.half)]},{k:'host',p:[...line(-300.6+g8.half,-262,h8),[22.7,-251.95-G.h4.half]]},{k:'host',p:[[22.7,-251.95+G.h4.half],[hx(-241.5),-239.5]]},...[0,1].map(i=>({k:'host',p:G.h4.arms[i]})),...[0,1].map(i=>({k:'hall',p:G.h9.arms[i]})),{k:'hall',p:[G.h9.P(-G.h9.half,0),G.h9.P(-G.h9.half-5,0),[-199.6,-172.2],[-196.05,-163.5]]},{k:'host',p:g8.arms[0]},{k:'host',p:g8.arms[1]}];
   // any existing path from a door to the road keeps its way through
   for(const w of G.walls){w.g??=[];for(const[x0,z0,x1,z1]of S.paths||[])for(let i=0;i<w.p.length-1;i++){const[a,b]=[w.p[i],w.p[i+1]],dx=x1-x0,dz=z1-z0,ex=b[0]-a[0],ez=b[1]-a[1],q=dx*ez-dz*ex;if(Math.abs(q)<1e-6)continue;const t=((a[0]-x0)*ez-(a[1]-z0)*ex)/q,u=((a[0]-x0)*dz-(a[1]-z0)*dx)/q;if(t>=0&&t<=1.04&&u>=0&&u<=1){w.g.push([x0+dx*t,z0+dz*t,1.9]);(G.cuts??=[]).push([w.k,x0+dx*t,z0+dz*t])}}}
   // cafe: from the middle of the wall that looks at the road, straight out to the road
-  const c=S.buildings.find(b=>b.n==='NITS Cafe').p,F=frame(c[2],c[3],c[4],c[5]),t=(()=>{let d=0;for(;d<60;d+=.1){const p=F.f(F.L/2,0,d);if(p[2]>rz(p[0])-2.9)break}return d})();G.cafe={F,u:F.L/2,L:t};
+  const c=S.buildings.find(b=>b.n==='NITS Cafe').p,F=frame(c[2],c[3],c[4],c[5]),t=(()=>{let d=0;for(;d<60;d+=.1){const p=F.f(F.L/2,0,d);if(p[2]>rz(p[0])-2.9)break}return d})();
+  // the path meets the road at an angle, so the gate goes back until both posts and the beam are well clear of the road edge
+  let gd=t-1.7;const off=d=>[-3.6,-1.8,0,1.8,3.6].every(a=>{const p=F.f(F.L/2+a,0,d+.4);return p[2]<rz(p[0])-2.9-1.5});while(gd>9&&!off(gd))gd-=.1;G.cafe={F,u:F.L/2,L:t,gd};
   // hostel drive: from the gate, bending north to the open hall
   {const a=g8.P(0,-g8.D),A=[a[0]+.4,a[1]],C=[14.9,-300.9],B=[15.3,-309.2];G.drive=[...Array(15)].map((_,i)=>{const t=i/14,u=1-t;return[u*u*A[0]+2*u*t*C[0]+t*t*B[0],u*u*A[1]+2*u*t*C[1]+t*t*B[1]]})}
   // flower garden limits: how far south the beds may go
@@ -100,11 +102,11 @@ export function drawGrounds(W,G_,S,hy,Q){const P=S.grounds,signs=[],gy=(x,z)=>Ma
     const Fb=F;for(let u=30;u<Fb.L-3;u+=1.05){const m=Fb.f(u,0,2.2);if(m[0]<329||m[0]>371||rnd()<.18)continue;if(m[0]<350)bike(W,Fb,u,gy(m[0],m[2])+.06,2.2);else moto(Fb,u,2.2)}}
 
   // ---------- NITS Cafe: way in from the main road, paved front, canopy, tables ----------
-  {const{F,u,L}=P.cafe,b=S.buildings.find(b=>b.n==='NITS Cafe'),y=Math.max(b.y+.17,gy(F.f(u,0,1)[0],F.f(u,0,1)[2])+.1),g=(U,d)=>{const p=F.f(U,0,d);return gy(p[0],p[2])},ok=(x,z)=>(Q.near(x,z,1)?.d??9)>.03;
-    pave(F,u-7,u+7,0,7,hex('#a08c78'),1,ok);pave(F,u-2.6,u+2.6,7,L+1.2,PAVE,1.04,ok);
-    for(const s of[-1,1]){for(let d=7;d<L-1.6;d+=1.2){const p=F.f(u+s*2.75,0,d),q=F.f(u+s*2.75,0,d+1.2),E=frame(p[0],p[2],q[0],q[2]);run(E,0,E.L,-.4,.17,-.07,.07,(d/1.2|0)%2?[.62,.6,.55]:COPE,2)}
-      const e=F.f(u+s*3.1,0,L-1.7),q=F.f(u+s*3.1+.01,0,L-1.7);const E=frame(e[0],e[2],e[0]+F.U[0]*.5,e[2]+F.U[2]*.5),Y=gy(e[0],e[2]);W.box(E,-.25,.25,Y-1,Y+2.9,-.25,.25,J(CREAM,.03),8);W.box(E,-.32,.32,Y+2.9,Y+3.02,-.32,.32,COPE,2)}
-    {const e=F.f(u-3.1,0,L-1.7),Y=gy(e[0],e[2]);W.box(F,u-3,u+3,Y+2.95,Y+3.75,L-1.78,L-1.62,hex('#6b1c24'),7);put(F,u,Y+3.35,L-1.59,5.6,.68,'NITS CAFE',{bg:'#7a1f28',fg:'#fff2d2',k:.8})}
+  {const{F,u,L,gd}=P.cafe,b=S.buildings.find(b=>b.n==='NITS Cafe'),y=Math.max(b.y+.17,gy(F.f(u,0,1)[0],F.f(u,0,1)[2])+.1),g=(U,d)=>{const p=F.f(U,0,d);return gy(p[0],p[2])},ok=(x,z)=>(Q.near(x,z,1)?.d??9)>.03&&z<P.rz(x);
+    pave(F,u-7,u+7,0,7,hex('#a08c78'),1,ok);pave(F,u-2.6,u+2.6,7,L-11,PAVE,1.04,ok);pave(F,u-2.6,u+2.6,L-11,L+7,PAVE,.4,ok);
+    for(const s of[-1,1]){for(let d=7;d<L+7;d+=1.2){const p=F.f(u+s*2.75,0,d),q=F.f(u+s*2.75,0,d+1.2);if(q[2]>P.rz(q[0])-2.9-.35)break;const E=frame(p[0],p[2],q[0],q[2]);run(E,0,E.L,-.4,.17,-.07,.07,(d/1.2|0)%2?[.62,.6,.55]:COPE,2)}
+      const e=F.f(u+s*3.1,0,gd);const E=frame(e[0],e[2],e[0]+F.U[0]*.5,e[2]+F.U[2]*.5),Y=gy(e[0],e[2]);W.box(E,-.25,.25,Y-1,Y+2.9,-.25,.25,J(CREAM,.03),8);W.box(E,-.32,.32,Y+2.9,Y+3.02,-.32,.32,COPE,2)}
+    {const e=F.f(u-3.1,0,gd),Y=gy(e[0],e[2]);W.box(F,u-3,u+3,Y+2.95,Y+3.75,gd-.08,gd+.08,hex('#6b1c24'),7);put(F,u,Y+3.35,gd+.11,5.6,.68,'NITS CAFE',{bg:'#7a1f28',fg:'#fff2d2',k:.8})}
     portal(W,G_,F,u,y,6,2.6,{dw:2.6,wall:CREAM,trim:hex('#e6dcc6'),leaf:hex('#5a3522'),hip:0},g(u,3.6));put(F,u,y+3.6,2.5,5,.8,'NITS CAFE',{bg:'#7a1f28',fg:'#fff2d2',k:.8});W.box(F,u-2.55,u+2.55,y+3.1,y+4.03,2.36,2.46,[.25,.25,.26],5);
     for(const[U,d]of[[u-5.2,2.6],[u-5.4,5.4],[u+5.2,2.6],[u+5.4,5.4]]){const Y=g(U,d)+.06;W.box(F,U-.05,U+.05,Y,Y+.72,d-.05,d+.05,IRON,5);W.box(F,U-.45,U+.45,Y+.72,Y+.76,d-.45,d+.45,hex('#8a2a24'),4);for(const[a,c]of[[-.8,0],[.8,0],[0,-.8],[0,.8]]){const X=U+a,D=d+c;W.box(F,X-.2,X+.2,Y+.42,Y+.46,D-.2,D+.2,hex('#a8322a'),4);for(const i of[-.17,.13])for(const j of[-.17,.13])W.box(F,X+i,X+i+.04,Y,Y+.42,D+j,D+j+.04,IRON,5);const bx=a?Math.sign(a)*.18:0,bd=c?Math.sign(c)*.18:0;W.box(F,X+(a?bx-.02:-.2),X+(a?bx+.02:.2),Y+.46,Y+.88,D+(c?bd-.02:-.2),D+(c?bd+.02:.2),hex('#a8322a'),4)}}}
 

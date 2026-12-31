@@ -15,6 +15,7 @@ Fly around like a map, walk at street level, ride a bicycle, or drive a speedboa
 | Drag, scroll | Move and zoom |
 | B | Get on or off the bicycle |
 | W A S D, Shift | Ride and boost |
+| K | Choose your character, girl or boy |
 | O | Speedboat on or off |
 | Space, Shift | Boat: drift and tricks in the air, turbo |
 | T | Boat: 90-second stunt run |
