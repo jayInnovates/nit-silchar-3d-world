@@ -9,7 +9,7 @@ export function grass({S,ht,NOISE,wrap,GU,tint,DAY}){
  g.fillStyle='#000';for(const p of S.paved||[])g.fillRect(X(p[0]),Z(p[1]),(p[2]-p[0])*s,(p[3]-p[1])*s);
  g.lineWidth=3.4*s;for(const p of S.paths||[]){g.beginPath();g.moveTo(X(p[0]),Z(p[1]));g.lineTo(X(p[2]),Z(p[3]));g.stroke()}
  g.lineWidth=2.6*s;g.beginPath();g.moveTo(X(34),Z(-148.8));g.lineTo(X(-201),Z(-148.8));g.stroke();
- const d=g.getImageData(0,0,c.width,c.height).data,o=new Uint8Array(c.width*c.height);for(let i=0;i<o.length;i++)o[i]=d[i*4];const mk=new T.DataTexture(o,c.width,c.height,T.RedFormat,T.UnsignedByteType);mk.minFilter=mk.magFilter=T.LinearFilter;mk.unpackAlignment=1;mk.needsUpdate=true;c.width=c.height=1;
+ const d=g.getImageData(0,0,c.width,c.height).data,o=new Uint8Array(c.width*c.height);for(let i=0;i<o.length;i++)o[i]=d[i*4];const mk=new T.DataTexture(o,c.width,c.height,T.RedFormat,T.UnsignedByteType);mk.minFilter=mk.magFilter=T.LinearFilter;mk.unpackAlignment=1;mk.needsUpdate=true;const c0=c.width;c.width=c.height=1;
  const uC={value:new T.Vector3()},mesh=[];
  for(const[N,sp,near,far,B,wd]of[[210,.19,0,19,5,.011],[230,.52,17,58,6,.030]]){const P=[],K=[],ix=[];let q=0;for(let b=0;b<B;b++){const a=b*2.4+.5,r=.05+.13*((b*.618)%1)*(sp>.3?2.4:1),h=.55+.45*((b*.37+.2)%1),l=.35+.5*((b*.71)%1),cx=Math.cos(a)*r,cz=Math.sin(a)*r,ux=-Math.sin(a+.6),uz=Math.cos(a+.6),dx=Math.cos(a),dz=Math.sin(a);
    for(const[t,w]of[[0,1],[.45,.8],[1,0]])for(const e of w?[-1,1]:[0]){P.push(cx+ux*e*wd*w+dx*l*t*t*.35,h*t,cz+uz*e*wd*w+dz*l*t*t*.35);K.push(t,(b*.29)%1)}ix.push(q,q+1,q+2,q+1,q+3,q+2,q+2,q+3,q+4);q+=5}
@@ -29,4 +29,6 @@ uniform float uDay;
  vG=mix(vec3(.045,.078,.018),mix(vec3(.15,.23,.045),vec3(.27,.27,.085),smoothstep(.55,.95,h21(ce+gk.y*7.)*.6+n2*.5)),gk.x)*mix(vec3(1.),hue,.35)*(.75+.5*gk.y)*mix(vec3(1.),vec3(1.6,1.7,1.75),uDay);`);
    q.fragmentShader=q.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vG;').replace('#include <color_fragment>','diffuseColor.rgb=vG;').replace('#include <normal_fragment_begin>','vec3 normal=normalize(vNormal);vec3 nonPerturbedNormal=normal;')};
   const key='grass'+sp;wrap(m);m.customProgramCacheKey=()=>key;const M=new T.Mesh(G,m);M.frustumCulled=false;M.receiveShadow=true;M.castShadow=false;mesh.push(M)}
- return{mesh,set(p,y){uC.value.copy(p);for(const m of mesh)m.visible=y<45}}}
+ // keep the blades off a patch for a while: cut(true) clears it, cut(false) puts the grass back
+ let was=null;const cut=(on,x0,z0,x1,z1,inside)=>{const w=c0,a=Math.floor(X(x0)),b=Math.floor(Z(z0)),n=Math.ceil(X(x1))-a,m=Math.ceil(Z(z1))-b;if(on&&!was){was=new Uint8Array(n*m);for(let j=0;j<m;j++)for(let i=0;i<n;i++){const k=(b+j)*w+a+i;was[j*n+i]=o[k];if(inside(A[0]+(a+i+.5)/s,A[1]+(b+j+.5)/s))o[k]=0}}else if(!on&&was){for(let j=0;j<m;j++)for(let i=0;i<n;i++)o[(b+j)*w+a+i]=was[j*n+i];was=null}mk.needsUpdate=true};
+ return{mesh,cut,set(p,y){uC.value.copy(p);for(const m of mesh)m.visible=y<45}}}

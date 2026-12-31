@@ -15,4 +15,5 @@ export function solidMap({S,hy,meshes,lo=.45,hi=2.05}){
     for(let i=0;i<n;i+=3){const a=V(i),b=V(i+1),c=V(i+2),y0=Math.min(a[1],b[1],c[1]),y1=Math.max(a[1],b[1],c[1]);if(y0>17)continue;const g=Math.max(hy((a[0]+b[0]+c[0])/3,(a[2]+b[2]+c[2])/3),.35);if(y1<g+lo||y0>g+hi)continue;
       let P=[a,b,c];if(y0<g+lo)P=cut(P,g+lo,1);if(y1>g+hi)P=cut(P,g+hi,-1);if(P.length<2)continue;used++;let A=0;for(let k=0;k<P.length;k++){const q=P[(k+1)%P.length];line(P[k][0],P[k][2],q[0],q[2],1);A+=P[k][0]*q[2]-q[0]*P[k][2]}if(Math.abs(A)>CS*CS*2)fill([P.flatMap(q=>[q[0],q[2]])],1)}}
   for(const b of S.buildings)fill([b.p,...b.h],2);for(const p of S.solid||[])fill([p],2);
-  return{at,mark,fill,tiles:T,used}}
+  const clear=(i,j,v)=>{const t=T.get(tk(i>>6,j>>6));if(t)t[(j&63)*64+(i&63)]&=~v};
+  return{at,mark,clear,fill,tiles:T,used}}

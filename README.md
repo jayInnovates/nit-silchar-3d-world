@@ -6,7 +6,7 @@ An interactive 3D recreation of the National Institute of Technology Silchar cam
 
 ![The campus from the air](preview.jpg)
 
-Fly around like a map, walk at street level, ride a bicycle, or drive a speedboat on Indie Lake. The day runs by itself from morning to evening to night, and some mornings it rains. There are six riding levels, a 90-second boat stunt run, three night missions called Escape the Warden, and original music.
+Fly around like a map, walk at street level, ride a bicycle, or drive a speedboat on Indie Lake. The day runs by itself from morning to evening to night, and some mornings it rains. There are six riding levels, a 90-second boat stunt run, three night missions called Escape the Warden, original background music, and a Chhath Puja scene.
 
 ## Controls
 
@@ -21,10 +21,17 @@ Fly around like a map, walk at street level, ride a bicycle, or drive a speedboa
 | Y | Next time of day |
 | U | Rain on or off |
 | X | Headlight on or off, during a night mission |
+| J | Chhath Puja at the lake, on or off |
 | G | Levels and night missions |
 | M | Music on or off |
 
 On a phone, use the on-screen buttons.
+
+## Chhath Puja
+
+Press the sunrise button (or J) to see Chhath Puja at the lake near the main gate, where people of the campus celebrate it. In the evening the devotees offer arghya to the setting sun, at night families sit by the kosi, and at dawn they offer arghya to the rising sun. Press it again and the campus goes back to normal. The scene is made with respect: the people are made up and no deity is shown. The ghat, the decorations and the number of people are estimates.
+
+Song: [Chhathi Maiya](https://archive.org/details/jamendo-616296) by [Kontraa](https://www.jamendo.com/en/artist/593864), from Jamendo, [CC BY-ND 3.0](https://creativecommons.org/licenses/by-nd/3.0/), used unchanged.
 
 ## What is real and what is estimated
 
@@ -43,6 +50,7 @@ Reused work:
 - Buildings: Google Open Buildings, Microsoft
 - Land cover: ESA WorldCover 2021, modified Copernicus Sentinel data 2026
 - Terrain: Mapzen / AWS
+- Chhath Puja song: "Chhathi Maiya" by Kontraa (CC BY-ND 3.0), unchanged
 - Sky, textures and trees: [Poly Haven](https://polyhaven.com) (CC0)
 
 The NIT Silchar logo belongs to the institute and is used only to show its signboards.
