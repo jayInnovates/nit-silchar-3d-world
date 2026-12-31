@@ -1,7 +1,7 @@
 // Play mode: the cartoon guests, the levels, and riding together with friends who have the page open.
 import{figures,posture,WHO,PROFS,reach}from'./people.js';
 import{music}from'./music.js';import{curfew}from'./curfew.js';import{chhath}from'./chhath.js';
-import {LOOK} from './riders.js';import {PIC} from './faces.js';
+import {LOOK} from './riders.js';import {crowd} from './crowd.js';import {jackals} from './jackal.js';import {PIC} from './faces.js';
 export function play(H){
 const{X,bk,LB,addL,s,P,hint,wake,gnd,wall,rideOn,cell}=H,{T,scene,hy,S,GP,SM}=X,b=bk.b,$=q=>document.querySelector(q),V=(x,y,z)=>new T.Vector3(x,y,z),clamp=(v,a,c)=>Math.min(c,Math.max(a,v)),wrapA=a=>((a+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;X.LBS=LB;
 const get=(k,d)=>{try{return JSON.parse(localStorage['nits_'+k])??d}catch{return d}},put=(k,v)=>{try{localStorage['nits_'+k]=JSON.stringify(v)}catch{}};
@@ -29,6 +29,7 @@ const glow=(c,o)=>{const m=new T.MeshBasicMaterial({color:new T.Color(...c),tran
 // ---------- five made-up professors having chai in front of the Fair Price Shop, on the paving beside the cycles ----------
 const PC=[286.45,-140.85],ez=u=>u*u*(3-2*u),PF=PROFS.map((o,i)=>{const a=i/5*6.2832+.35,r=1.02+(i%2)*.07,x=PC[0]+Math.cos(a)*r,z=PC[1]+Math.sin(a)*r,f=FG.make('prof',o),yaw=Math.atan2(x-PC[0],z-PC[1])+[.10,-.16,.05,.18,-.08][i],c=new T.Mesh(cupG,bk.soft);f.g.rotation.order='YXZ';f.g.position.set(x,gnd(x,z)+.055,z);f.g.scale.setScalar(o.h);c.scale.setScalar(.40);c.castShadow=true;f.g.add(c);scene.add(f.g);
   for(let u=-1;u<=1;u++)for(let v=-1;v<=1;v++)SM.mark(Math.floor(x/.25)+u,Math.floor(z/.25)+v,1);return{...f,c,yaw,x,z,y:gnd(x,z)+.055,s:o.h,sip:0,at:1.2+i*2.3,talk:0,nod:0,lean:0,sw:.55+i*.09,i}});addL("Professors' chai break",PC[0],PC[1],gnd(...PC)+2.35,'key guest');
+const FR=crowd({X,bk,b,s,P,gnd,cupG,hint,quiet:()=>run||C.on,night:()=>C.on});
 let who=0,whoT=5,laugh=0,pSeen=0;
 // how each one stands at time t: breathing, weight moving from foot to foot, cup hand, free hand, head
 function profPose(f,t){const i=f.i,e=ez(f.sip),tk=f.talk,w=Math.sin(t*f.sw+i*1.9),w2=Math.sin(t*f.sw*.53+i*4.1),br=Math.sin(t*1.75+i*1.3),lf=laugh*Math.sin(t*15+i*2);
@@ -167,5 +168,6 @@ addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.target.tagName==='INPU
 let bw=-1;const bar=$('#boost i');
 const C=curfew({X,bk,H,FG,el,show,close,hint,put,get,join,path,y0,chime,stars,fmt,tele,arrows,ring,stopRun:()=>stop(true),MU,dyn,wake});
 CP=chhath({X,bk,b,s,P,SM,hint,wake,addL,MU,music:v=>{MU.set(v);mb()},CH,goTo:H.goTo,busy:()=>run||C.on,boat:()=>X.boat?.b.on});
-return{pick,whoAsk,setWho,get who(){return ME_},C,CP,run:()=>run||(C.on?C:null),begin,stop,levels,pals,LV,CH,ND,path,join,peers,me,MU,rank,cups,share,state:()=>state,dyn,close,
-  tick(dt){const now=performance.now();let a=level(dt,now);a=guests(dt,now)||a;a=profs(dt,now)||a;a=C.tick(dt,now)||a;a=CP.tick(dt,now)||a;if(peers.size)a=others(dt)||a;if(b.on){const w=Math.round(b.en*100);if(w!==bw){bw=w;bar.style.width=w+'%';bar.parentNode.classList.toggle('low',!!b.tired)}}if(net)share();return a}}}
+const JK=jackals({sky:()=>X.sky,loud:()=>MU.on,yaw:()=>b.on?b.yaw:s.yaw,hint:t=>{if(!run&&!C.on)hint(t)},quiet:()=>CP.on});
+return{pick,whoAsk,setWho,JK,get who(){return ME_},C,CP,run:()=>run||(C.on?C:null),begin,stop,levels,pals,LV,CH,FR,ND,path,join,peers,me,MU,rank,cups,share,state:()=>state,dyn,close,
+  tick(dt){const now=performance.now();let a=level(dt,now);a=guests(dt,now)||a;a=profs(dt,now)||a;a=FR.tick(dt,now)||a;a=C.tick(dt,now)||a;a=CP.tick(dt,now)||a;if(peers.size)a=others(dt)||a;if(b.on){const w=Math.round(b.en*100);if(w!==bw){bw=w;bar.style.width=w+'%';bar.parentNode.classList.toggle('low',!!b.tired)}}if(net)share();return a}}}

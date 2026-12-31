@@ -24,7 +24,7 @@ Fly around like a map, walk at street level, ride a bicycle, or drive a speedboa
 | X | Headlight on or off, during a night mission |
 | J | Chhath Puja at the lake, on or off |
 | G | Levels and night missions |
-| M | Music on or off |
+| M | Music and nature sounds on or off |
 
 On a phone, use the on-screen buttons.
 
@@ -38,7 +38,7 @@ Song: [Chhathi Maiya](https://archive.org/details/jamendo-616296) by [Kontraa](h
 
 This is an unofficial student project, not made or approved by the institute. Building outlines, roads and terrain come from open map data. Many heights, colours and door positions are estimates, so please report mistakes in the [feedback form](https://docs.google.com/forms/d/e/1FAIpQLSct6AzbLQLwF5e6U83bwNhvpXRNeF7t-UgV3HptZWql9GZ2Xg/viewform).
 
-The people in the game are cartoon figures placed for fun. No real person has endorsed this project. The professors, guards and warden are generic cartoon figures, not portraits of real people. The ramps, rings and buoys on the lake, the parked scooty, the lamp light and the weather are also made up for the game.
+The people in the game are cartoon figures placed for fun. No real person has endorsed this project. The professors, guards, warden and the friends at T-Point are generic cartoon figures, not portraits of real people. The jackal howls after dark are made by the game, not recorded. The ramps, rings and buoys on the lake, the parked scooty, the lamp light and the weather are also made up for the game.
 
 ## How it was made
 
