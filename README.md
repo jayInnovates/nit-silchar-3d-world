@@ -6,7 +6,7 @@ An interactive 3D recreation of the National Institute of Technology Silchar cam
 
 ![The campus from the air](preview.jpg)
 
-Fly around like a map, walk at street level, ride a bicycle, or drive a speedboat on Indie Lake. The day runs by itself from morning to evening to night, and some mornings it rains. There are six riding levels, a 90-second boat stunt run, three night missions called Escape the Warden, original background music, a Chhath Puja scene, and a destruction mode where buildings break apart with physics and are put back when you switch it off.
+Fly around like a map, walk at street level, ride a bicycle, or drive a speedboat on Indie Lake. The day runs by itself from morning to evening to night, and some mornings it rains. There are six riding levels, a 90-second boat stunt run, three night missions called Escape the Warden, calm lo-fi background music, a Chhath Puja scene, and a destruction mode where buildings break apart with physics and are put back when you switch it off.
 
 ## Controls
 
@@ -57,6 +57,7 @@ Reused work:
 - Buildings: Google Open Buildings, Microsoft
 - Land cover: ESA WorldCover 2021, modified Copernicus Sentinel data 2026
 - Terrain: Mapzen / AWS
+- Background music: "Spring At Last" by HoliznaCC0, from [Free Music Archive](https://freemusicarchive.org/music/holiznacc0/spring-at-last-lofi-tape/spring-at-last/) (CC0), cut into a loop
 - Chhath Puja song: "Chhathi Maiya" by Kontraa (CC BY-ND 3.0), unchanged
 - Sky, textures and trees: [Poly Haven](https://polyhaven.com) (CC0)
 
