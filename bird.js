@@ -93,7 +93,7 @@ function step(h,I){b.block=Math.max(0,(b.block||0)-h);const fl=floor(b.x,b.z),la
     // a cushion of air above the ground, so a dive always ends softly
     const skim=lake?1.1:I.f||I.dn&&I.f?I.dn?1.0:2.3:0,poor=!roofed(b.x,b.z)&&X.SM.at(b.x,b.z);if(ty<0)ty=Math.max(ty,-(Math.max(0,hgt-skim)*1.7+(skim?0:.45)));const keep=Math.max(skim,poor?1.6:0);if(hgt<keep&&!I.up)ty=Math.max(ty,(keep-hgt)*2.6);
     // rise over a roof that is just ahead; higher ones are passed along the side
-    const fx=-Math.sin(b.yaw),fz=-Math.cos(b.yaw);if(!I.dn||b.v<20){let nd=0;for(const d of[2.5,5,8,12,17,23]){if(d>b.v*1.25+2)break;const x=b.x+fx*d,z=b.z+fz*d,t=floor(x,z);if(roofed(x,z)&&t+1.1>b.y&&t-b.y<10)nd=Math.max(nd,(t+1.7-b.y)/Math.max(.25,(d-1.5)/Math.max(b.v,4)))}if(nd)ty=Math.max(ty,Math.min(nd,11))}
+    const fx=-Math.sin(b.yaw),fz=-Math.cos(b.yaw);const land=!I.f&&!I.up&&roofed(b.x,b.z);/* coming down on this roof: its own surface is no obstacle */if(!I.dn||b.v<20){let nd=0;for(const d of[2.5,5,8,12,17,23]){if(d>b.v*1.25+2)break;const x=b.x+fx*d,z=b.z+fz*d,t=floor(x,z);if(roofed(x,z)&&t+1.1>b.y&&t-b.y<10&&!(land&&t-fl<.8+d*.75))nd=Math.max(nd,(t+1.7-b.y)/Math.max(.25,(d-1.5)/Math.max(b.v,4)))}if(nd)ty=Math.max(ty,Math.min(nd,11))}
     b.vy+=(ty-b.vy)*ease(ty>b.vy?4:2.6,h);{const c=-(Math.max(0,hgt-skim)*2.3+.6);if(b.vy<c)b.vy+=(c-b.vy)*ease(22,h)}b.w=-b.st*(1.80-.036*b.v);b.yaw+=b.w*h;b.y+=b.vy*h;
     if(b.y<fl){if(fl-b.y>3)b.y+=Math.min(fl-b.y,14*h);else b.y=fl;b.vy=Math.max(b.vy,0)}
     if(b.y-fl<.10&&b.vy<=.1&&!I.up&&!I.f&&b.up<=0&&!lake&&!poor)touch();
