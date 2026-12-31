@@ -27,8 +27,13 @@ export function planGrounds(S){
     {k:'yard',p:[[274.9,-205],[273.6,yz(273.6)],...line(276,380,x=>[x,yz(x)]),[380,-213.9],[375.2,-213.7]],g:[[314.5,yz(314.5),2.9]]},
     {k:'cee',p:G.cse.arms[0]},{k:'cee',p:G.cse.arms[1]},{k:'cee',p:line(-110.75-G.cse.half-6,-110.75-G.cse.half,z=>[273.6,z])},{k:'cee',p:line(-110.75+G.cse.half,-110.75+G.cse.half+6,z=>[273.6,z])},
     {k:'host',p:[...pv(-323.6,-300.6-g8.half)]},{k:'host',p:[...line(-300.6+g8.half,-262,h8),[22.7,-251.95-G.h4.half]]},{k:'host',p:[[22.7,-251.95+G.h4.half],[hx(-241.5),-239.5]]},...[0,1].map(i=>({k:'host',p:G.h4.arms[i]})),...[0,1].map(i=>({k:'hall',p:G.h9.arms[i]})),{k:'hall',p:[G.h9.P(-G.h9.half,0),G.h9.P(-G.h9.half-5,0),[-199.6,-172.2],[-196.05,-163.5]]},{k:'host',p:g8.arms[0]},{k:'host',p:g8.arms[1]}];
+  // Hostel 8 is closed towards the lane (Jay's drawing): the wall starts at the left post of the Hostel 4 gate, keeps along the lane,
+  // steps back behind the Hostel 4 parking, follows the bend and ends at the north-west corner of the hostel
+  {const r=S.roads[54].p,o=[],L=i=>{const x=r[i*2+2]-r[i*2-2],z=r[i*2+3]-r[i*2-1],l=Math.hypot(x,z);return[r[i*2]-z/l*3.3,r[i*2+1]+x/l*3.3]},at=x=>{for(let i=2;i<30;i++){const a=L(i),b=L(i+1);if(x<=a[0]&&x>=b[0])return a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0])}};
+    if(Math.hypot(r[0]-27.1,r[1]+251.3)<1){const x0=-41,x1=-54.6,D=6.9;G.bay={a:[x1,at(x1)],b:[x0,at(x0)],D};o.push(G.h4.P(-G.h4.e-.05,-G.h4.D));for(let i=3;i<=36;i++){const p=L(i);if(p[0]>x0)o.push(p);else if(p[0]<x1){if(!G.bay.on){G.bay.on=1;o.push(G.bay.b,[x0,G.bay.b[1]-D],[x1,G.bay.a[1]-D],G.bay.a)}o.push(p)}}o.push([-97.5,-293]);G.walls.push({k:'host',p:o,shut:1});G.h8wall=o}
+    const i=(S.paths||[]).findIndex(p=>Math.hypot(p[0]+101.6,p[1]+284.9)<1);if(i>=0)S.paths.splice(i,1)[0].off=1}
   // any existing path from a door to the road keeps its way through
-  for(const w of G.walls){w.g??=[];for(const[x0,z0,x1,z1]of S.paths||[])for(let i=0;i<w.p.length-1;i++){const[a,b]=[w.p[i],w.p[i+1]],dx=x1-x0,dz=z1-z0,ex=b[0]-a[0],ez=b[1]-a[1],q=dx*ez-dz*ex;if(Math.abs(q)<1e-6)continue;const t=((a[0]-x0)*ez-(a[1]-z0)*ex)/q,u=((a[0]-x0)*dz-(a[1]-z0)*dx)/q;if(t>=0&&t<=1.04&&u>=0&&u<=1){w.g.push([x0+dx*t,z0+dz*t,1.9]);(G.cuts??=[]).push([w.k,x0+dx*t,z0+dz*t])}}}
+  for(const w of G.walls){w.g??=[];if(!w.shut)for(const[x0,z0,x1,z1]of S.paths||[])for(let i=0;i<w.p.length-1;i++){const[a,b]=[w.p[i],w.p[i+1]],dx=x1-x0,dz=z1-z0,ex=b[0]-a[0],ez=b[1]-a[1],q=dx*ez-dz*ex;if(Math.abs(q)<1e-6)continue;const t=((a[0]-x0)*ez-(a[1]-z0)*ex)/q,u=((a[0]-x0)*dz-(a[1]-z0)*dx)/q;if(t>=0&&t<=1.04&&u>=0&&u<=1){w.g.push([x0+dx*t,z0+dz*t,1.9]);(G.cuts??=[]).push([w.k,x0+dx*t,z0+dz*t])}}}
   // cafe: from the middle of the wall that looks at the road, straight out to the road
   const c=S.buildings.find(b=>b.n==='NITS Cafe').p,F=frame(c[2],c[3],c[4],c[5]),t=(()=>{let d=0;for(;d<60;d+=.1){const p=F.f(F.L/2,0,d);if(p[2]>rz(p[0])-2.9)break}return d})();
   // the path meets the road at an angle, so the gate goes back until both posts and the beam are well clear of the road edge
@@ -41,7 +46,8 @@ export function planGrounds(S){
   const Z=G.clear=[[282,-193,344,-172,0],[342,-196,470,-164.5,0],[386,-166,418,-160,0],[271.5,-216,381.5,-194.5,0],[262,-121.5,276,-100.5,0],[11,-311,27,-290.5,0],[13,-262,26,-241,0],[-223.5,-194,-201,-173.5,0],[-224,-190,-182,-143,0],[-93,-150,35,-145.5,0],[-70,-147,-49,-117,0]];
   for(const w of G.walls)for(let i=0;i<w.p.length-1;i++){const F=frame(...w.p[i],...w.p[i+1]);for(let u=0;u<=F.L;u+=1.5){const p=F.f(u,0,0);Z.push([p[0]-1.2,p[2]-1.2,p[0]+1.2,p[2]+1.2,0])}}
   for(let d=0;d<t;d+=2){const p=F.f(F.L/2,0,d),r=d<9?8:5.4;Z.push([p[0]-r,p[2]-r,p[0]+r,p[2]+r,0])}
-  G.noLamp=(x,z)=>Math.hypot(x-G.gate[0],z-G.gate[1])<3.6||Math.hypot(x-g8.x,z-g8.z)<g8.half||[G.cse,G.h4,G.h9,G.ar].some(c=>Math.hypot(x-c.x,z-c.z)<c.half+.6)||Math.abs(x+57)<3.4&&Math.abs(z+151)<4||x>-205&&x<-196&&z>-162&&z<-157;
+  if(G.bay)Z.push([G.bay.a[0]-1,G.bay.b[1]-G.bay.D-1.5,G.bay.b[0]+1,G.bay.b[1]+1,0]);
+  G.noLamp=(x,z)=>G.h8wall?.some((p,i,L)=>i&&dseg(x,z,L[i-1],p)<.7)||G.bay&&x>G.bay.a[0]-.6&&x<G.bay.b[0]+.6&&z<G.bay.b[1]+1&&z>G.bay.b[1]-9||Math.hypot(x-G.gate[0],z-G.gate[1])<3.6||Math.hypot(x-g8.x,z-g8.z)<g8.half||[G.cse,G.h4,G.h9,G.ar].some(c=>Math.hypot(x-c.x,z-c.z)<c.half+.6)||Math.abs(x+57)<3.4&&Math.abs(z+151)<4||x>-205&&x<-196&&z>-162&&z<-157;
   // beds as [x0,x1,v0,v1,mix]: v is the distance from the garden wall
   G.beds=[];const cut=[[285.2,304.6],[310.4,326],[327.8,342.6],[344.4,360],[361.8,377.4],[379.2,395],[396.8,412.6],[414.4,430],[431.8,447],[448.8,464.2]];cut.forEach(([a,b],i)=>{for(let j=0,v=1.1;;j++,v+=2.95){const e=v+2.05;if(Math.max(gz(a),gz(b))+e>Math.min(G.back(a),G.back(b),G.back((a+b)/2)))break;G.beds.push([a,b,v,e,j%5===4?3:(i+j)%5===2?2:j%2])}});
   return G}
@@ -98,7 +104,7 @@ export function drawGrounds(W,G_,S,hy,Q){const P=S.grounds,signs=[],gy=(x,z)=>Ma
     // motorbike: nose along +d of its frame
     const moto=(F,u,d)=>{const p0=F.f(u,0,d),y=gy(p0[0],p0[2])+.06,c=J(hex(['#7d1512','#16181c','#1c3f7a','#26282b','#8a8d90'][rnd()*5|0]),.1),blk=[.022,.022,.024];for(const q of[-.66,.66])for(let i=0;i<12;i++){const a=i/12*6.2832,b=(i+1)/12*6.2832,R=(t,r,s)=>F.f(u+s,y+.31+Math.sin(t)*r,d+q+Math.cos(t)*r);for(const s of[-.05,.05])W.quad(R(a,.31,s),R(b,.31,s),R(b,.19,s),R(a,.19,s),F.U.map(v=>v*Math.sign(s)),blk,5);const m=(a+b)/2;W.quad(R(a,.31,-.05),R(b,.31,-.05),R(b,.31,.05),R(a,.31,.05),[F.N[0]*Math.cos(m),Math.sin(m),F.N[2]*Math.cos(m)],blk,5)}
       W.box(F,u-.13,u+.13,y+.24,y+.56,d-.24,d+.24,[.2,.2,.21],6);W.box(F,u-.15,u+.15,y+.66,y+.93,d+.02,d+.46,c,5);W.box(F,u-.13,u+.13,y+.68,y+.82,d-.72,d+.04,blk,5);W.box(F,u-.1,u+.1,y+.55,y+.7,d-.85,d-.3,c,5);W.box(F,u-.05,u+.05,y+.35,y+1.02,d+.5,d+.6,[.3,.3,.31],6);W.box(F,u-.34,u+.34,y+1.02,y+1.06,d+.4,d+.45,blk,5);W.box(F,u-.09,u+.09,y+.82,y+1.0,d+.58,d+.68,[.6,.6,.56],6);W.box(F,u+.13,u+.2,y+.24,y+.32,d-.85,d+.1,[.4,.4,.41],6)};
-    const p=f(0,0,2.3),q=f(A.L,0,2.3),R0=frame(p[0],p[2],q[0],q[2]);for(let u=.8;u<A.L-.5;u+=.92)if(rnd()<.86)moto(R0,u,0);
+    P.moto=moto;const p=f(0,0,2.3),q=f(A.L,0,2.3),R0=frame(p[0],p[2],q[0],q[2]);for(let u=.8;u<A.L-.5;u+=.92)if(rnd()<.86)moto(R0,u,0);
     const Fb=F;for(let u=30;u<Fb.L-3;u+=1.05){const m=Fb.f(u,0,2.2);if(m[0]<329||m[0]>371||rnd()<.18)continue;if(m[0]<350)bike(W,Fb,u,gy(m[0],m[2])+.06,2.2);else moto(Fb,u,2.2)}}
 
   // ---------- NITS Cafe: way in from the main road, paved front, canopy, tables ----------
@@ -113,6 +119,14 @@ export function drawGrounds(W,G_,S,hy,Q){const P=S.grounds,signs=[],gy=(x,z)=>Ma
   // ---------- beds of the marigold garden: soil edged with tilted bricks ----------
   const wz=P.gz;for(const[a,b,v0,v1]of P.beds){const n=Math.ceil((b-a)/1.6);for(let i=0;i<n;i++){const x0=a+(b-a)*i/n,x1=a+(b-a)*(i+1)/n,h=(x,v,l)=>{const z=wz(x)+v;return[x,gy(x,z)+l,z]};if(!bedOK(P,S,(x0+x1)/2,wz((x0+x1)/2)+(v0+v1)/2))continue;W.quad(h(x0,v1,.07),h(x1,v1,.07),h(x1,v0,.07),h(x0,v0,.07),[0,1,0],J(SOIL,.12),0);(S.paved??=[]).push([x0,wz(x0)+v0,x1,wz(x1)+v1]);
       for(const v of[v0,v1]){const A=h(x0,v,0),B=h(x1,v,0),E=frame(A[0],A[2],B[0],B[2]);run(E,0,E.L,-.15,.15,-.05,.05,J(hex('#97503c'),.12),2)}}}
+  // ---------- Hostel 4 parking: a paved bay in the Hostel 8 wall, open to the lane, under a tin roof ----------
+  if(P.bay){const{a,b,D}=P.bay,F0=frame(...a,...b),F=F0.N[2]>0?F0:frame(...b,...a),L=F.L,f=F.f,st=[.33,.34,.35],tin=[.36,.38,.40];pave(F,.1,L-.1,-D+.2,1.0,hex('#8f8a80'),.95,(x,z)=>(Q.near(x,z,1)?.d??9)>.02);
+    let Y=0;for(let u=0;u<=L;u+=2)for(const d of[-D,-.8]){const p=f(u,0,d);Y=Math.max(Y,gy(p[0],p[2]))}
+    for(let i=0;i<=4;i++)for(const[d,h]of[[-D+.45,2.25],[-1.3,2.75]]){const u=.35+(L-.7)*i/4;W.box(F,u-.05,u+.05,Y-1.5,Y+h,d-.05,d+.05,st,5)}
+    for(const[d,h]of[[-D+.45,2.25],[-1.3,2.75]])W.box(F,.1,L-.1,Y+h-.02,Y+h+.07,d-.04,d+.04,st,5);
+    const R=(u,d,k=0)=>f(u,Y+2.32+(d+D-.45)/(D-1.75)*.5-k,d);W.quad(R(0,-D+.2),R(L,-D+.2),R(L,-.85),R(0,-.85),null,tin,4);W.quad(R(0,-.85,.04),R(L,-.85,.04),R(L,-D+.2,.04),R(0,-D+.2,.04),[0,-1,0],tin.map(v=>v*.6),4);
+    W.box(F,L/2-2.6,L/2+2.6,Y+2.86,Y+3.5,-1.0,-.92,hex('#1f3f6f'),7);put(F,L/2,Y+3.18,-.895,5.1,.58,'HOSTEL 4 PARKING',{bg:'#1f3f6f',fg:'#f3f6f8',k:.78});
+    const g=(u,d)=>{const p=f(u,0,d);return gy(p[0],p[2])+.06};for(let u=.95;u<L*.46;u+=.66)if(rnd()<.88)bike(W,F,u,g(u,-4.4),-4.4);for(let u=L*.52;u<L-.8;u+=.98)if(rnd()<.9)P.moto(F,u,-4.3)}
   return signs}
 const bedOK=(P,S,x,z)=>{for(const[x0,z0,x1,z1]of S.paths||[])if(dseg(x,z,[x0,z0],[x1,z1])<2.2)return false;for(const b of S.buildings){const p=b.p;if(Math.abs(p[0]-x)>90||Math.abs(p[1]-z)>60)continue;for(let i=0;i<p.length;i+=2)if(dseg(x,z,[p[i],p[i+1]],[p[(i+2)%p.length],p[(i+3)%p.length]])<1.6)return false}return true};
 
