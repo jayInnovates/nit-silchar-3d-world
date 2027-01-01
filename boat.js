@@ -144,7 +144,11 @@ function physics(dt,held){tm+=dt;audio();let I={f:clamp(kd('KeyW')+kd('ArrowUp')
   const n=Math.max(1,Math.ceil(dt/.008)),x0=b.x,z0=b.z,wd=b.drift;for(let i=0;i<n;i++)step(dt/n,I);b.dist+=Math.hypot(b.x-x0,b.z-z0);const F=dir(b.yaw);b.v=b.vx*F[0]+b.vz*F[1];const v=Math.hypot(b.vx,b.vz);
   b.slip=v>4?Math.abs(wr(Math.atan2(-b.vx,-b.vz)-b.yaw)):0;if(b.drift&&!b.air&&b.slip>.16){const q=Math.min(b.slip,1.2);b.ch+=dt*(.45+q);dp+=q*v*11*dt}else if(!b.drift&&!b.air&&(wd||b.ch))dpEnd();
   things(dt);water(dt);pose();camera(dt,held);hud(dt);hum();const w=Math.round(b.en*100);if(w!==bw){bw=w;const bar=$('#boost i');bar.style.width=w+'%';bar.parentNode.classList.toggle('low',!!b.tired)}return true}
-return{b,root,park,setWho:w=>setCrew(w),begin,end,view,reset,stunt,keyDown,physics,shadow(){GU.uBike.value.w=0},dash(){bk.dash(b,'Indie Lake')},shore:(x,z)=>{field();return shore(x,z)},near:(x,z)=>x>B[0]&&x<B[2]&&z>B[1]&&z<B[3]&&(field(),shore(x,z)>-30),
+// boats of friends: a copy of the boat with the other driver
+let WHO='m',SRC=null,SKIP;const PK=['x','y','z','yaw','pit','rol','st','view'];
+function rig(w){const own=WHO;setCrew(w);if(!SRC){SRC=[];root.traverse(m=>SRC.push(m));SKIP=new Set();crew.traverse(m=>SKIP.add(SRC.indexOf(m)))}const g=root.clone(true),n=[];g.traverse(m=>{m.visible=true;n.push(m)});setCrew(own);return{g,n,who:[...SKIP].map(i=>n[i]).filter(m=>m.isMesh)}}
+function poseAs(q,r){const o=PK.map(k=>b[k]);Object.assign(b,q,{view:0});pose();SRC.forEach((m,i)=>{if(SKIP.has(i))return;r.n[i].position.copy(m.position);r.n[i].quaternion.copy(m.quaternion)});PK.forEach((k,i)=>b[k]=o[i])}
+return{rig,poseAs,pose,b,root,park,setWho:w=>{WHO=w;setCrew(w)},begin,end,view,reset,stunt,keyDown,physics,shadow(){GU.uBike.value.w=0},dash(){bk.dash(b,'Indie Lake')},shore:(x,z)=>{field();return shore(x,z)},near:(x,z)=>x>B[0]&&x<B[2]&&z>B[1]&&z<B[3]&&(field(),shore(x,z)>-30),
   drag(dx,dy){b.oy+=dx;b.op=clamp(b.op+dy*(b.view?1:-1),b.view?-1.1:-.30,1.1);b.idle=0},zoom(d){if(b.view===1){if(d<0)view();return}b.od=clamp(b.od*Math.exp(-d*.6),4.6,24)},
   map(g,M){g.lineCap='round';for(const r of RP){g.strokeStyle='#ff8a3c';g.lineWidth=7;g.beginPath();g.moveTo(r.x-M[0],r.z-M[1]);g.lineTo(r.x+r.dx*r.L-M[0],r.z+r.dz*r.L-M[1]);g.stroke()}g.fillStyle='#ffd23c';for(const r of RG)if(r.t<=0){g.beginPath();g.arc(r.m.position.x-M[0],r.m.position.z-M[1],3,0,7);g.fill()}},
   RP,RG,PADS,BY,DK,get score(){return Math.round(sc)},get run(){return run},wet:()=>wk.length}}

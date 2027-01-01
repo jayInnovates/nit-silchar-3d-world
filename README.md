@@ -6,7 +6,7 @@ An interactive 3D recreation of the National Institute of Technology Silchar cam
 
 ![The campus from the air](preview.jpg)
 
-Fly around like a map, walk at street level, ride a bicycle, drive a speedboat on Indie Lake, or fly on the back of a giant great hornbill, a real bird of Northeast India (its size is made up for the game). The day runs by itself from morning to evening to night, and some mornings it rains. There are six riding levels, a 90-second boat stunt run, three night missions called Escape the Warden, calm lo-fi background music, and a Chhath Puja scene.
+Fly around like a map, walk at street level, ride a bicycle, drive a speedboat on Indie Lake, or fly on the back of a giant great hornbill, a real bird of Northeast India (its size is made up for the game). The day runs by itself from morning to evening to night, and some mornings it rains. There are six riding levels, a 90-second boat stunt run, six night missions called Escape the Warden (three to the boys' hostels and three to the girls' hostels), calm lo-fi background music, and a Chhath Puja scene.
 
 ## Controls
 
@@ -39,7 +39,7 @@ Song: [Chhathi Maiya](https://archive.org/details/jamendo-616296) by [Kontraa](h
 
 This is an unofficial student project, not made or approved by the institute. Building outlines, roads and terrain come from open map data. Many heights, colours and door positions are estimates, so please report mistakes in the [feedback form](https://docs.google.com/forms/d/e/1FAIpQLSct6AzbLQLwF5e6U83bwNhvpXRNeF7t-UgV3HptZWql9GZ2Xg/viewform).
 
-The people in the game are cartoon figures placed for fun. No real person has endorsed this project. The professors, guards, warden and the friends at T-Point are generic cartoon figures, not portraits of real people. The jackal howls after dark are made by the game, not recorded. The ramps, rings and buoys on the lake, the parked scooty, the lamp light and the weather are also made up for the game.
+Everybody in the game is a made-up cartoon figure placed for fun. The professors, guards, warden and the friends at T-Point are generic cartoon figures, not portraits of real people. The jackal howls after dark are made by the game, not recorded. The ramps, rings and buoys on the lake, the parked scooty, the lamp light and the weather are also made up for the game.
 
 ## How it was made
 

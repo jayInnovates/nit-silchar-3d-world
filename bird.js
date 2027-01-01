@@ -65,7 +65,7 @@ function layWing(w,k,e,h,f,tw,cu){const g=w.g,bone=(o,x,y,z,X_,Y_,Z_,l)=>{let a=
 function layTail(fan,dn,tw){TL.forEach((id,i)=>{const q=(i-4.5)/4.5,a=q*fan,y=.03-Math.abs(q)*.012*(1+fan*2)+(i%2?.004:0),c=Math.cos(a),x=Math.sin(a);SH.put(id,q*.075,y,.96,x,-dn+x*tw,c,q*.18,1,0,-.05)})}
 // ---------- the rider: either student, sitting on the saddle cloth and holding the handle ----------
 const RP=V(0,-.375,-.815),RS=[...Array(15)].map(()=>{const m=new T.Mesh(RD.set('m')[0],soft);m.castShadow=m.receiveShadow=true;m.frustumCulled=false;crew.add(m);return m}),UPV=V(0,1,0);crew.position.copy(RP);mid.add(crew);
-const setWho=w=>{const G=RD.set(w);RS.forEach((m,i)=>m.geometry=G[i]);const bone=(m,a,c)=>{m.position.copy(a);m.quaternion.setFromUnitVectors(UPV,c.clone().sub(a).normalize())};for(const i of[0,1]){const g=i?1:-1,hp=V(g*.088,.985,.185),an=V(g*.435,.05-RP.y,-.62-RP.z),kn=RD.joint(hp,an,RD.TH,RD.SHN,V(g*.75,.35,-1));bone(RS[i],hp,kn);bone(RS[2+i],kn,an);RS[8+i].position.copy(an);RS[8+i].rotation.set(.12,-g*.12,0);
+let WHO='m';const setWho=w=>{WHO=w;const G=RD.set(w);RS.forEach((m,i)=>m.geometry=G[i]);const bone=(m,a,c)=>{m.position.copy(a);m.quaternion.setFromUnitVectors(UPV,c.clone().sub(a).normalize())};for(const i of[0,1]){const g=i?1:-1,hp=V(g*.088,.985,.185),an=V(g*.435,.05-RP.y,-.62-RP.z),kn=RD.joint(hp,an,RD.TH,RD.SHN,V(g*.75,.35,-1));bone(RS[i],hp,kn);bone(RS[2+i],kn,an);RS[8+i].position.copy(an);RS[8+i].rotation.set(.12,-g*.12,0);
     const sh=V(g*(LOOK[w].sh+.002),1.425,-.055),hd=V(g*.13,.815-RP.y,-1.185-RP.z),el=RD.joint(sh,hd,RD.UA,RD.FA,V(g*.8,-1,.3));bone(RS[4+i],sh,el);bone(RS[6+i],el,hd);RS[10+i].position.copy(hd);RS[10+i].rotation.set(-.15,0,0)}RS[13].position.set(0,1.665,-.150);RS[14].position.copy(RD.tie(w))};setWho('m');const BODYM=[RS[4],RS[5],RS[12],RS[13],RS[14]];
 // ---------- sound: every wing beat puffs, wind rises with speed, and the bird barks; follows the music switch ----------
 let A=null;const loud=()=>X.play?.MU.on!==false;
@@ -137,6 +137,12 @@ const view=()=>{b.view=1-b.view;b.oy=b.op=0;pose();hint(b.view?"Rider's view":'V
 const keyDown=e=>{if(e.code==='Space'){K.add('Space');wake();return true}const own=['KeyC','KeyF','KeyQ','KeyE','KeyR'].includes(e.code);if(own&&!e.repeat){if(e.code==='KeyC')view();else if(e.code==='KeyF')call(3);else if(e.code==='KeyQ')spin(-1);else if(e.code==='KeyE')spin(1)}return own};
 {const q=$('#bell'),st=v=>()=>{if(b.on||!v)T_.d=v};q.addEventListener('pointerdown',st(1));q.addEventListener('pointerup',st(0));q.addEventListener('pointercancel',st(0))}
 document.addEventListener('visibilitychange',()=>{if(A)document.hidden?A.c.suspend():b.on&&A.c.resume()});
-return{b,root,setWho,begin,end,view,reset:()=>call(3),keyDown,call,pose,fly,step,solid,floor,physics(dt,held){audio();fly(Math.max(dt,1e-4));pose();camera(dt,held);keysBar();return true},
+// ---------- birds of friends: a copy with its own wings, posed by the same code ----------
+let SRC=null,DYN,SKIP,HAIR;const PK=['x','y','z','yaw','v','vy','st','pit','rol','roll','rs','amp','ph','fold','tuck','fan','air','walk','sing','view'];
+function rig(w){const own=WHO;setWho(w);if(!SRC){SRC=[];root.traverse(m=>SRC.push(m));DYN=[wings,...arm].map(m=>SRC.indexOf(m));HAIR=[RS[13],RS[14]].map(m=>SRC.indexOf(m));SKIP=new Set(RS.map(m=>SRC.indexOf(m)))}
+  const g=root.clone(true),n=[];g.traverse(m=>{m.visible=true;n.push(m)});for(const i of DYN)n[i].geometry=n[i].geometry.clone();setWho(own);return{g,n,who:[...SKIP].map(i=>n[i])}}
+function poseAs(q,r){const o=PK.map(k=>b[k]);Object.assign(b,q,{view:0});pose();SRC.forEach((m,i)=>{const d=r.n[i];if(!SKIP.has(i))d.position.copy(m.position);if(!SKIP.has(i)||HAIR.includes(i))d.quaternion.copy(m.quaternion)});
+  for(const i of DYN)for(const k of['position','normal']){const a=r.n[i].geometry.attributes[k];a.array.set(SRC[i].geometry.attributes[k].array);a.needsUpdate=true}PK.forEach((k,i)=>b[k]=o[i])}
+return{rig,poseAs,b,root,setWho,begin,end,view,reset:()=>call(3),keyDown,call,pose,fly,step,solid,floor,physics(dt,held){audio();fly(Math.max(dt,1e-4));pose();camera(dt,held);keysBar();return true},
   shadow(ext){bk.shadow(ext,{b,root,w:4.6,h:1.1,body:BODYM})},dash(){const h=Math.max(0,b.y-gnd(b.x,b.z));bk.dash(b,'',b.air?`${h<1?0:Math.round(h)} m high · `:'')},
   drag(dx,dy){b.oy+=dx;b.op=clamp(b.op+dy*(b.view?1:-1),b.view?-1.2:-.55,1.15);b.idle=0},zoom(d){if(b.view===1){if(d<0)view();return}b.od=clamp(b.od*Math.exp(-d*.6),5,30)}}}

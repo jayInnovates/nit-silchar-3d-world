@@ -3,7 +3,7 @@
 // The people are made up. There is no idol, no speech and no game played here; bicycles are kept off the ghat.
 import * as T from 'three';import{figures,reach}from'./people.js';
 export const SONG={src:'assets/song/chhathi-maiya-kontraa.mp3',name:'Chhathi Maiya',by:'Kontraa',link:'https://www.jamendo.com/en/artist/593864',lic:'CC BY-ND 3.0',licLink:'https://creativecommons.org/licenses/by-nd/3.0/'};
-export function chhath({X,bk,b,s,P,SM,hint,wake,addL,MU,music,CH,goTo,busy,boat}){
+export function chhath({X,bk,b,s,P,SM,hint,wake,addL,MU,music,goTo,busy,boat}){
 const V=(x,y,z)=>new T.Vector3(x,y,z),hy=X.hy,top=(x,z)=>{const[X0,Z0,c,NX]=X.S.grid,a=(x-X0)/c-.5,e=(z-Z0)/c-.5,i=a|0,j=e|0,u=a-i,v=e-j,H=(p,q)=>X.HT[(j+q)*NX+i+p];/* the ground as it is drawn: whichever way its squares are cut */const p=u+v<1?H(0,0)+u*(H(1,0)-H(0,0))+v*(H(0,1)-H(0,0)):H(1,1)+(1-u)*(H(0,1)-H(1,1))+(1-v)*(H(1,0)-H(1,1)),q=u>v?H(0,0)+u*(H(1,0)-H(0,0))+v*(H(1,1)-H(1,0)):H(0,0)+v*(H(0,1)-H(0,0))+u*(H(1,1)-H(0,1));return Math.max(p,q,hy(x,z))},D2=Math.PI/180,clamp=(v,a,c)=>Math.min(c,Math.max(a,v)),wrapA=a=>((a+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI,ez=x=>x*x*(3-2*x),$=q=>document.querySelector(q);
 let on=false,W=null,near=false,phase='',au=null,vol=0,wasAuto=true,unmute=false,seen='';
 const rnd=(a=>()=>((a=(a*16807)%2147483647)&65535)/65536)(5077),pick=a=>a[rnd()*a.length|0];
@@ -131,7 +131,7 @@ const VIEW=[594.2,3.3,-295.6,-2.23,-.13];
 function toggle(){if(!on&&busy()){hint('Finish or leave the level first, then open Chhath Puja');return}
   const K=X.sky.K;if(!on){if(!W)build();on=true;W.visible=true;ground(true);unmute=!MU.on;if(unmute){MU.hush(true);music(true)}wasAuto=K.auto;K.dawn=true;K.hold=0;for(const r of ALL)if(r.wet!==undefined){r.d=r.wet;r.yaw=sunYaw();put(r)}phase='';if(K.rain||K.want){K.manual=true;K.want=0}X.sky.go(1);if(!b.on&&!boat()&&!s.walk)goTo(V(VIEW[0],VIEW[1],VIEW[2]),VIEW[3],VIEW[4],3200);hint(b.on||boat()||s.walk?'Chhath Puja has begun at the lake near the main gate':'Chhath Puja: evening arghya to the setting sun');seen='eve'}
   else{on=false;if(unmute&&MU.on)music(false);unmute=false;W.visible=false;ground(false);K.dawn=false;if(wasAuto){K.auto=true;K.goal=null;K.manual=false;K.hold=0}X.sky.ui();hint('Back to the usual campus')}
-  const l=X.LBS.find(q=>q.t==='Chhath Puja ghat');if(l)l.hide=!on;$('#bChh').setAttribute('aria-pressed',on);document.body.classList.toggle('chhath',on);for(const c of CH){c.g.visible=!on;const q=X.LBS.find(q=>q.t===c.name);if(q)q.hide=on}sound();X.redraw?.();wake()}
+  const l=X.LBS.find(q=>q.t==='Chhath Puja ghat');if(l)l.hide=!on;$('#bChh').setAttribute('aria-pressed',on);document.body.classList.toggle('chhath',on);sound();X.redraw?.();wake()}
 // where the sun sets and rises in this world
 const sunYaw=()=>{const a=(phase==='dawn'?25.9:203.5)*D2;return Math.atan2(-Math.cos(a),-Math.sin(a))};
 // ---------- every frame ----------
