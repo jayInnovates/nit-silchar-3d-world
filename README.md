@@ -50,6 +50,10 @@ This is an unofficial student project, not made or approved by the institute. Bu
 
 Everybody in the game is a made-up cartoon figure placed for fun. The professors, guards, warden and the friends at T-Point are generic cartoon figures, not portraits of real people. The jackal howls after dark are made by the game, not recorded. The ramps, rings and buoys on the lake, the parked scooty, the lamp light and the weather are also made up for the game.
 
+## Visitor count
+
+Visits are counted with [GoatCounter](https://www.goatcounter.com), without cookies. It records the page, the site a visitor came from, the country, browser and screen size, and which activities were tried, such as cycling or boating. Nicknames, chat, room codes and positions are never sent to it. Open the site once with `?nocount` at the end of the address to leave your browser out.
+
 ## How it was made
 
 The code was written with Claude (Anthropic), directed, reviewed and corrected with campus knowledge by the repository owner.
