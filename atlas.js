@@ -1,0 +1,79 @@
+// The campus map (M): places, friends and a pin to travel to, and the screen that explains the keys (H).
+// The map is drawn from the same outlines as the campus itself, so it always agrees with the world.
+const clamp=(v,a,c)=>Math.min(c,Math.max(a,v)),KIND={r:'cycling',w:'walking',o:'on a speedboat',b:'flying',a:'away',f:'looking around'};
+export const NOTE='📍 Meet me at ',PIN=/^(📍.*?)\s*\[(-?\d{1,4}),(-?\d{1,4})\]$/u;
+export function atlas({X,bk,LB,s,P,H,el,show,close,shown,hint,wake,FN,COL,join,arrows,tele,busy,pals}){
+const{S,T}=X,b=bk.b,$=q=>document.querySelector(q),TAU=Math.PI*2,VP=new T.Vector3(),BD={r:1,w:1,o:1,b:1};
+const TITLE='Campus map';let G=null,cv=null,g=null,V={x:60,z:-130,k:.6},pin=null,side=null,lt=0,sig='',drag=null,W=0,Hh=0,D=1;
+const me=()=>b.on?[b.x,b.z,b.yaw]:X.boat?.b.on?[X.boat.b.x,X.boat.b.z,X.boat.b.yaw]:X.bird?.b.on?[X.bird.b.x,X.bird.b.z,X.bird.b.yaw]:[P.x,P.z,s.yaw];
+const inPoly=(p,x,z)=>{let c=false;for(let i=0,j=p.length-2;i<p.length;j=i,i+=2)if(p[i+1]>z!==p[j+1]>z&&x<(p[j]-p[i])*(z-p[i+1])/(p[j+1]-p[i+1])+p[i])c=!c;return c},wet=(x,z)=>S.water.some(w=>inPoly(w.p,x,z));
+const far=d=>d<1000?Math.max(1,Math.round(d/(d<100?1:10))*(d<100?1:10))+' m':(d/1000).toFixed(1)+' km';
+const places=()=>LB.filter(l=>!l.hide);
+function near(x,z){let m=130,t='';for(const l of places()){const d=Math.hypot(l.p.x-x,l.p.z-z);if(d<m){m=d;t=l.t}}return t||(S.bound.inside(x,z)?'the campus':'outside the campus wall')}
+// ---------- the pin ----------
+const target=()=>{if(!pin)return null;if(pin.q){const q=FN.peers.get(pin.q);if(!q||FN.hidden.has(pin.q))return null;if(BD[q.k]){pin.x=q.x;pin.z=q.z}}return pin};
+function drop(x,z,o={}){pin={x:clamp(x,-1400,1400),z:clamp(z,-1200,1200),n:o.n||near(x,z),q:o.q||null,t:0};sig='';route();wake();list();draw()}
+function unpin(t){pin=null;sig='';arrows(null);TAG.style.display='none';if(t)hint(t);wake();list();draw()}
+// the way along the roads, worked out again when either end has moved
+function route(){const p=target(),m=me();if(!p)return;if(p.r&&Math.hypot(p.fx-m[0],p.fz-m[1])<9&&Math.hypot(p.tx-p.x,p.tz-p.z)<6)return;p.fx=m[0];p.fz=m[1];p.tx=p.x;p.tz=p.z;let r=null;try{r=join([m[0],m[1]],[p.x,p.z])}catch{}p.r=r&&r.length>1?r:null;p.len=p.r?p.r.at(-1)[2]+Math.hypot(p.r.at(-1)[0]-p.x,p.r.at(-1)[1]-p.z):Math.hypot(m[0]-p.x,m[1]-p.z)}
+// go there at once, staying on whatever is being used
+function go(x,z,n){if(busy()){hint('Finish or leave the level first');return}const B=X.bird?.b,o=X.boat?.b;if(shown())close();
+  if(B?.on){let y=H.topY(x,z)+14;Object.assign(B,{x,z,y,ty:y,vy:0,v:Math.max(10,B.v),air:true,r_:undefined})}
+  else if(o?.on&&X.boat.shore(x,z)>3)Object.assign(o,{x,z,y:0,vx:0,vz:0,vy:0,r_:undefined});
+  else if(s.walk){if(wet(x,z)){const q=bk.nearRoad(x,z);if(q){x=q.x;z=q.z}}H.foot(x,z)}
+  else if(b.on||o?.on){const q=bk.nearRoad(x,z);if(q)tele(q.x,q.z,Math.atan2(-q.dx,-q.dz))}
+  else{const y=Math.max(H.gnd(x,z),H.topY(x,z));H.goTo(new T.Vector3(x+Math.sin(s.yaw)*72,y+52,z+Math.cos(s.yaw)*72),s.yaw,-.6,1500)}
+  hint('You are now at '+(n||near(x,z)));wake()}
+// ---------- drawing the map ----------
+function build(){const F=p=>{const o=new Path2D();for(const q of p){o.moveTo(q[0],q[1]);for(let i=2;i<q.length;i+=2)o.lineTo(q[i],q[i+1]);o.closePath()}return o},L=p=>{const o=new Path2D();for(const q of p){o.moveTo(q[0],q[1]);for(let i=2;i<q.length;i+=2)o.lineTo(q[i],q[i+1])}return o};
+  const c=b=>{let x=0,z=0;for(let i=0;i<b.p.length;i+=2){x+=b.p[i];z+=b.p[i+1]}const n=b.p.length/2;return S.bound.inside(x/n,z/n)},In=[],Out=[];for(const q of S.buildings)(c(q)?In:Out).push(q.p);
+  const f=S.marks.football,C=S.marks.cricket,cr=new Path2D();cr.ellipse(C[0],C[1],76,70,0,0,7);G={land:F([S.bound.ring.flat()]),lake:F(S.water.map(w=>w.p)),field:F([f.slice(0,8)]),cr,wide:L(S.roads.filter(r=>!r.t).map(r=>r.p)),thin:L(S.roads.filter(r=>r.t).map(r=>r.p)),wall:L(S.bound.runs.map(r=>r.flat())),In:F(In),Out:F(Out)}}
+const sx=x=>(x-V.x)*V.k+W/2,sz=z=>(z-V.z)*V.k+Hh/2,ux=x=>(x-W/2)/V.k+V.x,uz=y=>(y-Hh/2)/V.k+V.z;
+function text(t,x,y,c,z=12.5,w=600){g.font=`${w} ${z}px system-ui`;g.textAlign='center';g.lineJoin='round';g.lineWidth=3.5;g.strokeStyle='rgba(14,22,18,.9)';g.strokeText(t,x,y);g.fillStyle=c;g.fillText(t,x,y)}
+function arrow(x,y,yaw,c,r){g.save();g.translate(x,y);g.rotate(-yaw);g.beginPath();g.moveTo(0,-r*1.25);g.lineTo(r*.9,r);g.lineTo(0,r*.5);g.lineTo(-r*.9,r);g.closePath();g.fillStyle=c;g.strokeStyle='#14201a';g.lineWidth=2;g.fill();g.stroke();g.restore()}
+function draw(){if(!g||shown()!==TITLE)return;if(!G)build();const k=V.k,px=1/k;g.setTransform(D,0,0,D,0,0);g.fillStyle='#26382a';g.fillRect(0,0,W,Hh);g.save();g.translate(W/2,Hh/2);g.scale(k,k);g.translate(-V.x,-V.z);
+  g.fillStyle='#3b5f3c';g.fill(G.land);g.fillStyle='#4e7d45';g.fill(G.field);g.fill(G.cr);g.fillStyle='#4c93b8';g.fill(G.lake);g.lineCap=g.lineJoin='round';g.strokeStyle='#8d9a86';g.lineWidth=Math.max(2,px*.9);g.stroke(G.thin);g.strokeStyle='#efe9d8';g.lineWidth=Math.max(6,px*1.8);g.stroke(G.wide);g.fillStyle='#8a765e';g.fill(G.Out);g.fillStyle='#d9a06f';g.fill(G.In);g.strokeStyle='#c0473a';g.lineWidth=Math.max(1.6,px*1.6);g.stroke(G.wall);
+  const p=target();if(p?.r){for(const[c,w]of[['#14201a',7],['#ffc93c',4]]){g.strokeStyle=c;g.lineWidth=w*px;g.beginPath();p.r.forEach((q,i)=>g[i?'lineTo':'moveTo'](q[0],q[1]));g.lineTo(p.x,p.z);g.stroke()}}g.restore();
+  // names: friends and the pin always, then the best known places, then the rest where there is room
+  const box=[],hit=(x,y,w,h)=>box.some(q=>Math.abs(q[0]-x)<(q[2]+w)/2&&Math.abs(q[1]-y)<(q[3]+h)/2),m=me(),mx=sx(m[0]),my=sz(m[1]);box.push([mx,my,30,30]);const pals_=[...FN.peers.values()].filter(q=>BD[q.k]&&!FN.hidden.has(q.id));
+  for(const q of pals_){const w=q.n.length*7.4+8;box.push([sx(q.x),sz(q.z)-10,Math.max(w,20),40])}if(p)box.push([sx(p.x),sz(p.z)-14,26,38]);g.font='600 12.5px system-ui';
+  for(const l of[...places()].sort((a,c)=>(c.k==='key')-(a.k==='key')||(a.k==='open')-(c.k==='open'))){const x=sx(l.p.x),y=sz(l.p.z);if(x<-40||y<-10||x>W+40||y>Hh+20)continue;const ky=l.k==='key',w=g.measureText(l.t).width+8;if(hit(x,y-9,w,26)){if(k>.5||ky){g.fillStyle=ky?'#ffe08a':'#fff';g.beginPath();g.arc(x,y,2.2,0,TAU);g.fill()}continue}box.push([x,y-9,w,26]);g.fillStyle=ky?'#ffe08a':'#fff';g.strokeStyle='#14201a';g.lineWidth=1.5;g.beginPath();g.arc(x,y,3.4,0,TAU);g.fill();g.stroke();text(l.t,x,y-8,ky?'#ffe08a':'#fff');g.font='600 12.5px system-ui'}
+  if(p?.q){g.beginPath();g.arc(sx(p.x),sz(p.z),14,0,TAU);g.strokeStyle='#ffc93c';g.lineWidth=3.5;g.stroke()}else if(p){const x=sx(p.x),y=sz(p.z);g.beginPath();g.moveTo(x,y);g.bezierCurveTo(x-4,y-9,x-11,y-13,x-11,y-21);g.arc(x,y-21,11,Math.PI,0);g.bezierCurveTo(x+11,y-13,x+4,y-9,x,y);g.fillStyle='#e5533c';g.strokeStyle='#fff';g.lineWidth=2;g.fill();g.stroke();g.beginPath();g.arc(x,y-21,4,0,TAU);g.fillStyle='#fff';g.fill()}
+  for(const q of pals_){const x=sx(q.x),y=sz(q.z);g.beginPath();g.arc(x,y,8,0,TAU);g.fillStyle=COL[q.c];g.strokeStyle='#fff';g.lineWidth=2.5;g.fill();g.stroke();text(q.n,x,y-14,'#fff',13.5,700)}
+  arrow(mx,my,m[2],'#ffe08a',10);text('You',mx,my+26,'#ffe08a',13,700)}
+// ---------- the list beside the map ----------
+const btn=(t,f,c='go')=>{const e=el('button',c,t);e.addEventListener('click',f);return e};
+function list(){if(!side||shown()!==TITLE)return;const m=me(),p=target(),on=FN.net.on,q_=[...FN.peers.values()].filter(q=>!FN.hidden.has(q.id));const k=JSON.stringify([on,FN.net.open,p&&[Math.round(p.len/10),p.n,p.q],q_.map(q=>[q.id,q.n,q.k,Math.round(Math.hypot(q.x-m[0],q.z-m[1])/10)])]);if(k===sig)return;sig=k;
+  const o=[],A=el('div','mc');if(p){A.append(el('h3','',p.q?FN.peers.get(p.q).n:p.n),el('p','sub',far(p.len)+' by road'));const r=el('div','mr');r.append(btn('Guide me',()=>{close();hint('Follow the yellow arrows on the road')}),btn('Go there now',()=>{const t=target();if(t)p.q?visit(p.q):go(t.x,t.z,t.n)},'go alt'));if(on&&!p.q)r.append(btn('Tell the room',()=>{if(FN.chat(`${NOTE}${p.n} [${Math.round(p.x)},${Math.round(p.z)}]`))hint('Sent to the room chat')},'go alt'));r.append(btn(p.q?'Stop following':'Remove pin',()=>unpin(),'go alt'));A.append(r)}
+  else A.append(el('h3','','Drop a pin'),el('p','sub','Click any place on the map. Then follow the way there, or go at once.'));o.push(A);
+  const F=el('div','mc');F.append(el('h3','','Friends'));if(!on){F.append(el('p','sub','Play with friends to see them move here.'));if(FN.net.avail){const r=el('div','mr');r.append(btn('Play with friends',()=>pals()),btn('Random Match',()=>{close();FN.random()},'go alt'));F.append(r)}}
+  else if(!q_.length)F.append(el('p','sub','Nobody else is here yet.'));else for(const q of q_){const r=el('div','mf'),d=el('i'),t=el('div');d.style.background=COL[q.c];t.append(el('b','',q.n),el('span','',BD[q.k]?`${KIND[q.k]} near ${near(q.x,q.z)} · ${far(Math.hypot(q.x-m[0],q.z-m[1]))}`:KIND[q.k]||''));r.append(d,t);if(BD[q.k])r.append(btn('Find',()=>{V.x=q.x;V.z=q.z;V.k=Math.max(V.k,1.1);drop(q.x,q.z,{q:q.id,n:q.n})},'go alt'));F.append(r)}
+  o.push(F);side.replaceChildren(...o)}
+function visit(id){const q=FN.peers.get(id);if(!q)return;if(busy()){hint('Finish or leave the level first');return}close();unpin();FN.visit(q)}
+// ---------- opening it ----------
+function fit(){if(!cv)return;const r=cv.getBoundingClientRect();W=r.width;Hh=r.height;D=Math.min(devicePixelRatio||1,2);cv.width=Math.round(W*D);cv.height=Math.round(Hh*D)}
+const zoom=(f,x=W/2,y=Hh/2)=>{const a=ux(x),c=uz(y);V.k=clamp(V.k*f,.22,5);V.x=clamp(a-(x-W/2)/V.k,-1300,1300);V.z=clamp(c-(y-Hh/2)/V.k,-1100,1100);draw()};
+function open(){show(TITLE,B=>{$('#panel').classList.add('map');const w=el('div','mw');cv=el('canvas');cv.tabIndex=0;cv.setAttribute('aria-label','Map of the campus. Click to drop a pin');g=cv.getContext('2d');side=el('div','ms');const z=el('div','mz');z.append(btn('+',()=>zoom(1.5),''),btn('−',()=>zoom(1/1.5),''),btn('Me',()=>{const m=me();V.x=m[0];V.z=m[1];draw()},''));z.children[0].setAttribute('aria-label','Zoom in');z.children[1].setAttribute('aria-label','Zoom out');z.children[2].setAttribute('aria-label','Show me');const l=el('div','ml');l.append(cv,z);w.append(l,side);B.append(w);
+    cv.addEventListener('wheel',e=>{e.preventDefault();const r=cv.getBoundingClientRect();zoom(Math.exp(-clamp(e.deltaY*(e.deltaMode===1?18:1),-240,240)*.0022),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+    cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,m:0}});cv.addEventListener('pointermove',e=>{if(!drag)return;const a=e.clientX-drag.x,c=e.clientY-drag.y;drag.m+=Math.hypot(a,c);if(drag.m<5)return;drag.x=e.clientX;drag.y=e.clientY;V.x=clamp(V.x-a/V.k,-1300,1300);V.z=clamp(V.z-c/V.k,-1100,1100);draw()});cv.addEventListener('pointercancel',()=>drag=null);
+    cv.addEventListener('pointerup',e=>{const d=drag;drag=null;if(!d||d.m>=5)return;const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;for(const q of FN.peers.values())if(BD[q.k]&&!FN.hidden.has(q.id)&&Math.hypot(sx(q.x)-x,sz(q.z)-y)<15){drop(q.x,q.z,{q:q.id,n:q.n});return}let m=14,l=null;for(const q of places()){const c=Math.hypot(sx(q.p.x)-x,sz(q.p.z)-y);if(c<m){m=c;l=q}}l?drop(l.p.x,l.p.z,{n:l.t}):drop(ux(x),uz(y))})});
+  fit();const m=me();V.k=clamp(Math.min(W,Hh)/900,.45,1.2);V.x=clamp(m[0],-700,800);V.z=clamp(m[1],-500,500);sig='';route();list();draw();cv.focus({preventScroll:true})}
+addEventListener('resize',()=>{if(shown()===TITLE){fit();draw()}});
+// ---------- the pin in the world: a tag over the place, held at the edge of the screen when it is out of view ----------
+const TAG=el('div','pin');TAG.style.display='none';TAG.append(el('b'),el('span'));$('#lbs').append(TAG);
+function tag(p,d){const y=H.gnd(p.x,p.z)+(p.q?4.6:5);VP.set(p.x,y,p.z).project(X.cam);const bh=VP.z>1;let x=VP.x,z=VP.y;if(bh){x=-x;z=-z}const m=Math.max(Math.abs(x)/.84,Math.abs(z)/.74),out=bh||m>1;if(out){const q=Math.max(m,1e-3);x/=q;z/=q}TAG.style.display=shown()?'none':'';TAG.classList.toggle('out',out);const t=far(d);if(TAG.lastChild.textContent!==t)TAG.lastChild.textContent=t;const n=p.q?FN.peers.get(p.q).n:p.n;if(TAG.firstChild.textContent!==n)TAG.firstChild.textContent=n;TAG.style.transform=`translate(${((x*.5+.5)*innerWidth).toFixed(1)}px,${((.5-z*.5)*innerHeight).toFixed(1)}px) translate(-50%,-100%)`}
+let on_=false;
+function tick(dt,now){if(shown()===TITLE&&now-lt>150){lt=now;if(pin)route();list();draw()}if(!pin)return false;const p=target();if(!p){unpin('Your friend is no longer here');return true}if(now-p.t>700){p.t=now;route()}
+  const m=me(),d=Math.hypot(m[0]-p.x,m[1]-p.z),free=!b.on&&!s.walk&&!X.boat?.b.on&&!X.bird?.b.on;tag(p,d);const hid=busy();if(!hid&&p.r&&!shown()){let j=0,e=1e9;p.r.forEach((q,i)=>{const c=Math.hypot(q[0]-m[0],q[1]-m[1]);if(c<e){e=c;j=i}});arrows(p.r,j,now);on_=true}else if(on_){if(!hid)arrows(null);on_=false}
+  if(!free&&d<(p.q?7:13)){unpin(p.q?'You found '+FN.peers.get(p.q).n:'You have reached '+p.n);return true}return!free||on_}
+// ---------- the keys ----------
+const KEYS=[['Move',[['W A S D','walk, ride, steer'],['Mouse drag','look around or move the ground'],['Scroll','zoom in and out'],['Shift','go faster'],['Q E','turn left and right'],['C','change the view']]],
+ ['Travel',[['M','campus map and pins'],['T','walk on foot'],['B','bicycle'],['O','speedboat'],['V','fly on the hornbill'],['Esc','get off']]],
+ ['Things to do',[['G','levels and night missions'],['K','choose your character'],['J','Chhath Puja'],['Y','next time of day'],['U','rain'],[',','music'],['L','place names'],['H','these keys']]],
+ ['With other players',[['P','rooms and Random Match'],['Enter','chat'],['I','greet somebody near you'],['1 to 9','quick greetings'],['Z','microphone, private rooms'],['0','friendly match']],'mp']];
+const RIDE=[['On foot','<kbd>W A S D</kbd> walk <kbd>Shift</kbd> run <kbd>Q E</kbd> turn'],['Bicycle','<kbd>Shift</kbd> boost <kbd>Space</kbd> bell <kbd>C</kbd> view <kbd>R</kbd> back to the road <kbd>X</kbd> headlight in a mission'],['Speedboat','<kbd>Space</kbd> drift <kbd>Shift</kbd> turbo <kbd>T</kbd> stunt run <kbd>R</kbd> restart <kbd>C</kbd> view'],['Hornbill','<kbd>Space</kbd> up <kbd>Shift</kbd> dive <kbd>S</kbd> slow, land <kbd>Q E</kbd> roll <kbd>F</kbd> call <kbd>C</kbd> view'],['Friendly match','<kbd>J</kbd> punch <kbd>K</kbd> kick <kbd>L</kbd> block']];
+function keys(first,then,skip,setSkip){show(first?'Welcome to NIT Silchar 3D World':'Keys',B=>{$('#panel').classList.add('keys');if(first)B.append(el('p','sub','Roam the campus alone or with friends. These are the keys. Press H to see them again.'));const r=el('div','kg');for(const[t,L,c]of KEYS){const d=el('div','kc '+(c||''));d.append(el('h3','',t));const l=el('dl');for(const[k,x]of L){const q=el('dt');for(const w of k==='W A S D'||k==='Q E'?k.split(' '):[k])q.append(el('kbd','',w));l.append(q,el('dd','',x))}d.append(l);r.append(d)}B.append(r);
+    const e=el('div','kr');for(const[t,h]of RIDE){const q=el('p',t==='Friendly match'?'mp':'');q.append(el('b','',t));const i=el('span');i.innerHTML=h;q.append(i);e.append(q)}B.append(e);
+    const f=el('div','kf'),y=btn(first?'Start exploring':'Close',()=>close());f.append(y);if(first){const l=el('label'),i=el('input');i.type='checkbox';i.checked=!!skip;i.addEventListener('change',()=>setSkip(i.checked));l.append(i,' Don’t show this at the start again');f.append(l)}B.append(f)},then);$('#pB .kf .go').focus({preventScroll:true})}
+return{open,keys,drop,unpin,go,tick,draw,get pin(){return pin},get V(){return V},at:(x,z)=>[sx(x),sz(z)],title:TITLE,
+  over(g,B){const p=target();if(!p||busy())return;if(p.r){g.strokeStyle='#ffc93c';g.lineWidth=4;g.lineJoin='round';g.beginPath();p.r.forEach((q,i)=>g[i?'lineTo':'moveTo'](q[0]-B[0],q[1]-B[1]));g.stroke()}g.fillStyle='#e5533c';g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.arc(p.x-B[0],p.z-B[1],6,0,7);g.fill();g.stroke()}}}

@@ -19,19 +19,22 @@ Fly around like a map, walk at street level, ride a bicycle, drive a speedboat o
 | O | Speedboat on or off |
 | V | Fly on the giant hornbill, on or off (W fly, A D turn, Space up, Shift dive, S slow down and land, Q E roll, C view, F call) |
 | Space, Shift | Boat: drift and tricks in the air, turbo |
-| T | Boat: 90-second stunt run |
+| T (in the boat) | 90-second stunt run |
 | Y | Next time of day |
 | U | Rain on or off |
 | X | Headlight on or off, during a night mission |
 | J | Chhath Puja at the lake, on or off |
 | G | Levels and night missions |
-| M | Music and nature sounds on or off |
+| M | Campus map: find friends, drop a pin, follow the yellow arrows or go there at once |
+| T | Walk on foot, or back up |
+| , | Music and nature sounds on or off |
+| H | All the keys |
 
 On a phone, use the on-screen buttons.
 
 ## Play with friends
 
-Press P to make a private room for up to 8 people and send the link, or join the open campus and meet whoever is there. Friends are seen walking, cycling, boating and flying with their nickname and year above them. Press Enter to chat, I to greet somebody near you, and choose Race friends in Levels to race. On foot, press 0 to invite somebody to a friendly cartoon match of punches and kicks, which starts only if they accept. Private rooms also have voice chat, which is off until you turn it on.
+Press P to make a private room for up to 8 people and send the link, or press Random Match to meet somebody new on the open campus. Random Match is text chat only, and everybody on the same open campus can read it. Friends are seen walking, cycling, boating and flying with their nickname and year above them. Press Enter to chat, I to greet somebody near you, and choose Race friends in Levels to race. On foot, press 0 to invite somebody to a friendly cartoon match of punches and kicks, which starts only if they accept. Private rooms also have voice chat, which is off until you turn it on.
 
 Nicknames, positions and the last chat line pass through a Firebase database while you play and are removed when you leave. Voice goes straight from browser to browser, so people in the same call could find out each other's IP address. The word filter does not catch everything.
 

@@ -46,7 +46,7 @@ export function link(h,make){let N=null,S=null,room='',open=false,list=new Map()
     // if two people take the last place together, the later one steps back
     await wait(S.kind==='local'?60:350);const k=[...list].filter(([i,{t:q}])=>q<t||q===t&&i<S.id).length;if(k>=cap){await S.close();throw new Error('full')}return t};
   return{avail,get on(){return!!N},get room(){return room},get open(){return open},get id(){return S?.id||''},get t(){return N?.t||0},now:()=>S?S.now():Date.now(),
-    async join(r,p){if(N)await this.leave();S??=make?await make():CONF?await within(fire(CONF),20000,'net'):local();
+    async join(r,p){if(N)await this.leave();S??=make?await make():CONF&&!/[?&]film/.test(location.search)?await within(fire(CONF),20000,'net'):local();
       const go=async(c,cap)=>{const t=await enter(c,cap,p);N={t};room=c;open=!r;for(const[i,q]of list)h.hear(i,q.d)};
       try{if(r){if(await S.count(r)>=CAP.room)throw new Error('full');await go(r,CAP.room)}
         else{// the open campus is a row of rooms; take the fullest one that still has places, so people meet
