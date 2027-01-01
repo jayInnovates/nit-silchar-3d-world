@@ -1,8 +1,8 @@
 // Playing together: rooms of players who send each other their place on the campus.
 // Nothing is kept: a player's entry, with their last chat line in it, disappears when they leave.
-// CONF is the public address of the game's own Firebase project (Realtime Database, free plan). While it is null,
-// playing together works only between windows of one browser, which is how it is tested.
-export const CONF=null;
+// CONF is the public address of the game's own Firebase project (Realtime Database, free plan). It is not a password: the
+// database rules decide what anybody may read or write. While it is null, playing together works only between windows of one browser.
+export const CONF={apiKey:'AIzaSyB9EjCDzI_zvyAQeszSjWOIoNE-QzLLZ18',databaseURL:'https://campus-3d-game-default-rtdb.asia-southeast1.firebasedatabase.app',projectId:'campus-3d-game',appId:'1:411585256931:web:aaba6fcead345280d314d6'};
 const V='https://www.gstatic.com/firebasejs/12.8.0/firebase-',AL='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 export const CAP={room:8,open:12},OPENS=8;
 export const newCode=()=>[...crypto.getRandomValues(new Uint8Array(6))].map(v=>AL[v%AL.length]).join('');

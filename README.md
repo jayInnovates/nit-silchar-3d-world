@@ -29,6 +29,12 @@ Fly around like a map, walk at street level, ride a bicycle, drive a speedboat o
 
 On a phone, use the on-screen buttons.
 
+## Play with friends
+
+Press P to make a private room for up to 8 people and send the link, or join the open campus and meet whoever is there. Friends are seen walking, cycling, boating and flying with their nickname and year above them. Press Enter to chat, I to greet somebody near you, and choose Race friends in Levels to race. On foot, press 0 to invite somebody to a friendly cartoon match of punches and kicks, which starts only if they accept. Private rooms also have voice chat, which is off until you turn it on.
+
+Nicknames, positions and the last chat line pass through a Firebase database while you play and are removed when you leave. Voice goes straight from browser to browser, so people in the same call could find out each other's IP address. The word filter does not catch everything.
+
 ## Chhath Puja
 
 Press the sunrise button (or J) to see Chhath Puja at the lake near the main gate, where people of the campus celebrate it. In the evening the devotees offer arghya to the setting sun, at night families sit by the kosi, and at dawn they offer arghya to the rising sun. Press it again and the campus goes back to normal. The scene is made with respect: the people are made up and no deity is shown. The ghat, the decorations and the number of people are estimates.
